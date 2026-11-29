@@ -182,8 +182,11 @@ export function ProductLandingView({ code, apiRoot = "" }) {
   const shopeeRateNum = parseFloat(String(shopeeRate || "").replace("%", "")) || 0;
   const isHighShopeeRate = shopeeRateNum > 2.5;
 
-  // Trạng thái BẬT/TẮT tính năng Reels: Tự động bỏ qua ngành thời trang có hoa hồng sàn cao (> 2.5%)
-  const isReelsEnabled = isShopee && (info.reelsActive !== false && !isHighShopeeRate);
+  // Trạng thái BẬT/TẮT tính năng Reels: Tự động bỏ qua ngành thời trang có hoa hồng sàn cao (> 2.5%) và sản phẩm không có hoa hồng
+  const isNoCommission = (info.commissionText || "").toLowerCase().includes("không có hoa hồng") ||
+    (rawComm <= 0 && shopeeComm <= 0 && sellerComm <= 0 && (!info.commissionRateText || info.commissionRateText === "0%"));
+  const hasCommission = !isNoCommission;
+  const isReelsEnabled = isShopee && (info.reelsActive !== false && !isHighShopeeRate) && hasCommission;
 
   const sellerRateNum = parseFloat(String(sellerRate || "").replace("%", "")) || 0;
   const reelsShopeeRateNum = 7.5;

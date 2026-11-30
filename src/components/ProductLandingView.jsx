@@ -169,9 +169,9 @@ export function ProductLandingView({ code, apiRoot = "" }) {
     return s;
   };
 
-  const shopeeRate = formatRate(info.shopeeRateText || info.commissionRateText) || (shopeeComm > 0 && productPrice > 0 ? `${Math.round((shopeeComm / productPrice) * 100)}%` : "0%");
+  const shopeeRate = formatRate(info.shopeeRateText) || (shopeeComm > 0 && productPrice > 0 ? `${Math.round((shopeeComm / productPrice) * 100)}%` : (hasSplit ? "0%" : formatRate(info.commissionRateText) || "0%"));
   const sellerRate = formatRate(info.sellerRateText) || (sellerComm === 0 ? "0%" : (productPrice > 0 ? `${Math.round((sellerComm / productPrice) * 100)}%` : "0%"));
-  const totalRate = formatRate(info.commissionRateText) || shopeeRate;
+  const totalRate = formatRate(info.commissionRateText) || (productPrice > 0 && (shopeeComm + sellerComm) > 0 ? `${Math.round(((shopeeComm + sellerComm) / productPrice) * 100)}%` : shopeeRate);
 
   const isTiktok = (info.platform || "").toUpperCase().includes("TIKTOK");
   const platformName = isTiktok ? "TikTok Shop" : "Shopee";
@@ -186,13 +186,22 @@ export function ProductLandingView({ code, apiRoot = "" }) {
   const isNoCommission = (info.commissionText || "").toLowerCase().includes("không có hoa hồng") ||
     (rawComm <= 0 && shopeeComm <= 0 && sellerComm <= 0 && (!info.commissionRateText || info.commissionRateText === "0%"));
   const hasCommission = !isNoCommission;
-  const isReelsEnabled = isShopee && (info.reelsActive !== false && !isHighShopeeRate) && hasCommission;
+  
+  // Backend là nguồn chuẩn nhất (đã check cấu hình bật/tắt Reels, check khoảng giá, check loại trừ thời trang)
+  const isReelsEligibleFromBackend = info.reelsActive === true || Boolean(info.reelUrl && String(info.reelUrl).trim());
+  const isReelsEligibleFallback = info.reelsActive !== false && !isHighShopeeRate;
+  const isReelsEnabled = isShopee && hasCommission && (isReelsEligibleFromBackend || isReelsEligibleFallback);
 
   const sellerRateNum = parseFloat(String(sellerRate || "").replace("%", "")) || 0;
   const reelsShopeeRateNum = 7.5;
   const reelsTotalRateNum = sellerRateNum + reelsShopeeRateNum;
   const reelsTotalRateText = `${Number.isInteger(reelsTotalRateNum) ? reelsTotalRateNum : reelsTotalRateNum.toFixed(1)}%`;
   
+  const reelsExtraRateNum = Math.max(0, reelsTotalRateNum - (sellerRateNum + shopeeRateNum));
+  const reelsExtraRateText = reelsExtraRateNum > 0 
+    ? `+${Number.isInteger(reelsExtraRateNum) ? reelsExtraRateNum : reelsExtraRateNum.toFixed(1)}%` 
+    : "+5%";
+
   const reelsShopeeComm = productPrice > 0 
     ? Math.min(Math.round(productPrice * (reelsShopeeRateNum / 100)), 40000) 
     : (shopeeComm > 0 ? Math.min(Math.round((shopeeComm / 2.5) * 7.5), 40000) : 0);
@@ -285,12 +294,12 @@ export function ProductLandingView({ code, apiRoot = "" }) {
             </div>
           </div>
 
-          {/* Mẹo nhận thêm +5% hoa hồng qua Reels (Đưa lên trên đầu để người dùng vào là thấy ngay trên điện thoại) */}
+          {/* Mẹo nhận thêm hoa hồng qua Reels (Đưa lên trên đầu để người dùng vào là thấy ngay trên điện thoại) */}
           {isReelsEnabled && (
             <div className="sym-reels-top-tip">
               <span className="sym-reels-tip-fire">🔥</span>
               <span className="sym-reels-tip-text">
-                <strong>Mẹo nhận thêm +5% hoa hồng:</strong> Mua qua <strong>Reels Facebook</strong> để hoa hồng sàn Shopee được tự động tăng từ <strong>2.5% lên 7.5%</strong> (hoa hồng Shop giữ nguyên)!
+                <strong>Mẹo nhận thêm {reelsExtraRateText} hoa hồng:</strong> Mua qua <strong>Reels Facebook</strong> để hoa hồng sàn Shopee được nhận đến <strong>7.5%</strong> (hoa hồng Shop giữ nguyên)!
               </span>
             </div>
           )}
@@ -359,17 +368,21 @@ export function ProductLandingView({ code, apiRoot = "" }) {
               ) : (
                 /* TRƯỜNG HỢP 2: KHI BẬT REELS -> PHÂN TÁCH RÕ RÀNG SHOP / SHOPEE THƯỜNG / SHOPEE REELS */
                 <>
-                  {/* 1. Hoa hồng Shop (Cố định ở cả 2 cách mua) */}
-                  <div className="sym-row-label">
-                    <span className="sym-row-bullet">🔹</span>
-                    <span>Hoa hồng Shop:</span>
-                  </div>
-                  <div className="sym-rate-col sym-rate-seller">
-                    {sellerRate}
-                  </div>
-                  <div className="sym-amt-col sym-val-sub">
-                    ~ {formatVnd(sellerComm)}
-                  </div>
+                  {/* 1. Hoa hồng Shop (Cố định ở cả 2 cách mua - chỉ hiện nếu có hoa hồng Shop) */}
+                  {(sellerComm > 0 || (sellerRate && sellerRate !== "0%")) && (
+                    <>
+                      <div className="sym-row-label">
+                        <span className="sym-row-bullet">🔹</span>
+                        <span>Hoa hồng Shop:</span>
+                      </div>
+                      <div className="sym-rate-col sym-rate-seller">
+                        {sellerRate}
+                      </div>
+                      <div className="sym-amt-col sym-val-sub">
+                        ~ {formatVnd(sellerComm)}
+                      </div>
+                    </>
+                  )}
 
                   {/* 2. Khối Mua Shopee Thường */}
                   <div style={{ gridColumn: '1 / span 3', margin: '4px 0', borderTop: '1px dashed var(--border-color, #e2e8f0)', paddingTop: '6px' }}>
@@ -408,7 +421,7 @@ export function ProductLandingView({ code, apiRoot = "" }) {
                         <span>Khi mua qua Reels Facebook:</span>
                       </span>
                       <span className="sym-badge-reels-text" style={{ fontSize: '11px', fontWeight: '800', color: '#B85042' }}>
-                        +5% Shopee 🔥
+                        {reelsExtraRateText} Shopee 🔥
                       </span>
                     </div>
                   </div>
@@ -489,7 +502,7 @@ export function ProductLandingView({ code, apiRoot = "" }) {
                         <i className="fa-brands fa-facebook" style={{ fontSize: '13px', color: '#ffffff' }}></i>
                       </div>
                       <span className="sym-cta-title-text">
-                        Mua qua Reels (+5% HH)
+                        Mua qua Reels ({reelsExtraRateText} HH)
                       </span>
                       <i className="fa-solid fa-chevron-right sym-cta-arrow"></i>
                     </div>

@@ -3407,77 +3407,84 @@ tr:hover td {
 }
 
 /* ==========================================================================
-   MODERN PILL TOAST (Dynamic Island / Sonner Style - Chuẩn Web Lớn)
+   MODERN TOAST NOTIFICATION (Hiển thị trên cùng, có dấu X và thời gian tự tắt)
    ========================================================================== */
 .modern-center-toast-overlay {
   position: fixed;
   inset: 0;
   z-index: 99999999;
   display: flex;
-  align-items: center;
+  align-items: flex-start;
   justify-content: center;
   pointer-events: none;
-  padding: 16px;
+  padding: 24px 16px;
 }
 
 .modern-center-toast {
   pointer-events: auto;
+  position: relative;
+  overflow: hidden;
   display: flex;
   align-items: center;
-  gap: 12px;
-  padding: 14px 20px;
-  min-width: 240px;
-  max-width: min(90vw, 420px);
+  gap: 10px;
+  padding: 12px 16px;
+  min-width: 260px;
+  max-width: min(92vw, 440px);
   border-radius: 12px;
-  background: rgba(15, 23, 42, 0.94);
-  backdrop-filter: blur(20px);
-  -webkit-backdrop-filter: blur(20px);
-  border: 1px solid rgba(255, 255, 255, 0.16);
-  box-shadow: 0 20px 45px -10px rgba(0, 0, 0, 0.7), 0 0 1px 1px rgba(255, 255, 255, 0.1);
-  color: #f8fafc;
-  font-size: 13.5px;
+  background: var(--bg-card, #1e293b);
+  border: 1px solid var(--border-color, rgba(255, 255, 255, 0.12));
+  box-shadow: 0 14px 35px -5px rgba(0, 0, 0, 0.35);
+  color: var(--text-bright, #f8fafc);
+  font-size: 13px;
   font-weight: 500;
-  text-align: center;
-  cursor: pointer;
   user-select: none;
-  animation: centerToastEnter 0.24s cubic-bezier(0.16, 1, 0.3, 1) forwards;
-  transition: transform 0.2s ease, box-shadow 0.2s ease;
+  animation: topToastEnter 0.24s cubic-bezier(0.16, 1, 0.3, 1) forwards;
+  transition: transform 0.15s ease, box-shadow 0.15s ease;
 }
 
 [data-theme="light"] .modern-center-toast {
-  background: rgba(255, 255, 255, 0.96);
-  border: 1px solid rgba(0, 0, 0, 0.12);
-  box-shadow: 0 20px 45px -10px rgba(0, 0, 0, 0.18), 0 0 1px 1px rgba(0, 0, 0, 0.05);
+  background: #ffffff;
+  border: 1px solid rgba(0, 0, 0, 0.1);
+  box-shadow: 0 14px 35px -5px rgba(0, 0, 0, 0.15);
   color: #0f172a;
 }
 
 .modern-center-toast:hover {
-  transform: scale(1.02);
+  box-shadow: 0 16px 40px -5px rgba(0, 0, 0, 0.4);
 }
 
 .modern-center-toast.is-exiting {
-  animation: centerToastExit 0.2s cubic-bezier(0.4, 0, 1, 1) forwards !important;
+  animation: topToastExit 0.2s cubic-bezier(0.4, 0, 1, 1) forwards !important;
 }
 
-@keyframes centerToastEnter {
+@keyframes topToastEnter {
   0% {
     opacity: 0;
-    transform: scale(0.92);
+    transform: translateY(-24px) scale(0.95);
   }
   100% {
     opacity: 1;
-    transform: scale(1);
+    transform: translateY(0) scale(1);
   }
 }
 
-@keyframes centerToastExit {
+@keyframes topToastExit {
   0% {
     opacity: 1;
-    transform: scale(1);
+    transform: translateY(0) scale(1);
   }
   100% {
     opacity: 0;
-    transform: scale(0.92);
+    transform: translateY(-20px) scale(0.95);
+  }
+}
+
+@keyframes toastProgressAnim {
+  0% {
+    width: 100%;
+  }
+  100% {
+    width: 0%;
   }
 }
 

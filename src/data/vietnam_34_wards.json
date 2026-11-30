@@ -1,0 +1,5037 @@
+{
+  "Thành phố Đà Nẵng": [
+    {
+      "name": "Phường An Hải",
+      "aliases": [
+        "an hải",
+        "an hai",
+        "phước mỹ",
+        "an hải bắc",
+        "an hải nam"
+      ]
+    },
+    {
+      "name": "Phường An Khê",
+      "aliases": [
+        "an khê",
+        "an khe",
+        "hòa an",
+        "hòa phát"
+      ]
+    },
+    {
+      "name": "Phường An Thắng",
+      "aliases": [
+        "an thắng",
+        "an thang",
+        "điện thắng trung",
+        "điện thắng nam",
+        "điện hòa"
+      ]
+    },
+    {
+      "name": "Phường Bàn Thạch",
+      "aliases": [
+        "bàn thạch",
+        "ban thach",
+        "phước hòa",
+        "an phú"
+      ]
+    },
+    {
+      "name": "Xã Bắc Trà My",
+      "aliases": [
+        "bắc trà my",
+        "bac tra my"
+      ]
+    },
+    {
+      "name": "Phường Cẩm Lệ",
+      "aliases": [
+        "cẩm lệ",
+        "cam le",
+        "khuê trung",
+        "hòa thọ đông",
+        "hòa thọ tây"
+      ]
+    },
+    {
+      "name": "Xã Duy Xuyên",
+      "aliases": [
+        "duy xuyên",
+        "duy xuyen"
+      ]
+    },
+    {
+      "name": "Xã Đại Lộc",
+      "aliases": [
+        "đại lộc",
+        "dai loc"
+      ]
+    },
+    {
+      "name": "Phường Điện Bàn",
+      "aliases": [
+        "điện bàn",
+        "dien ban",
+        "vĩnh điện",
+        "điện an",
+        "điện minh"
+      ]
+    },
+    {
+      "name": "Phường Điện Bàn Bắc",
+      "aliases": [
+        "điện bàn bắc",
+        "điện dương",
+        "điện phương",
+        "điện thắng bắc"
+      ]
+    },
+    {
+      "name": "Phường Điện Bàn Đông",
+      "aliases": [
+        "điện bàn đông",
+        "điện ngọc",
+        "điện nam bắc",
+        "điện nam trung",
+        "điện nam đông"
+      ]
+    },
+    {
+      "name": "Xã Đông Giang",
+      "aliases": [
+        "đông giang",
+        "dong giang"
+      ]
+    },
+    {
+      "name": "Phường Hải Châu",
+      "aliases": [
+        "hải châu",
+        "hai chau",
+        "thanh bình",
+        "thuận phước",
+        "thạch thang",
+        "phước ninh"
+      ]
+    },
+    {
+      "name": "Phường Hải Vân",
+      "aliases": [
+        "hải vân",
+        "hai van",
+        "hòa hiệp bắc",
+        "hòa hiệp nam",
+        "hòa bắc",
+        "hòa liên"
+      ]
+    },
+    {
+      "name": "Xã Hiệp Đức",
+      "aliases": [
+        "hiệp đức",
+        "hiep duc"
+      ]
+    },
+    {
+      "name": "Xã Hòa Châu",
+      "aliases": [
+        "hòa châu",
+        "hoa chau"
+      ]
+    },
+    {
+      "name": "Phường Hòa Cường",
+      "aliases": [
+        "hòa cường",
+        "hoa cuong",
+        "bình thuận",
+        "hòa thuận tây",
+        "hòa cường bắc",
+        "hòa cường nam"
+      ]
+    },
+    {
+      "name": "Phường Hòa Khánh",
+      "aliases": [
+        "hòa khánh",
+        "hoa khanh",
+        "hòa khánh nam",
+        "hòa minh",
+        "hòa sơn"
+      ]
+    },
+    {
+      "name": "Xã Hòa Khương",
+      "aliases": [
+        "hòa khương",
+        "hoa khuong"
+      ]
+    },
+    {
+      "name": "Xã Hòa Nhơn",
+      "aliases": [
+        "hòa nhơn",
+        "hoa nhon"
+      ]
+    },
+    {
+      "name": "Xã Hòa Ninh",
+      "aliases": [
+        "hòa ninh",
+        "hoa ninh"
+      ]
+    },
+    {
+      "name": "Xã Hòa Phong",
+      "aliases": [
+        "hòa phong",
+        "hoa phong"
+      ]
+    },
+    {
+      "name": "Xã Hòa Phú",
+      "aliases": [
+        "hòa phú",
+        "hoa phu"
+      ]
+    },
+    {
+      "name": "Xã Hòa Phước",
+      "aliases": [
+        "hòa phước",
+        "hoa phuoc"
+      ]
+    },
+    {
+      "name": "Xã Hòa Tiến",
+      "aliases": [
+        "hòa tiến",
+        "hoa tien"
+      ]
+    },
+    {
+      "name": "Xã Hòa Vang",
+      "aliases": [
+        "hòa vang",
+        "hoa vang"
+      ]
+    },
+    {
+      "name": "Phường Hòa Xuân",
+      "aliases": [
+        "hòa xuân",
+        "hoa xuan"
+      ]
+    },
+    {
+      "name": "Đặc khu Hoàng Sa",
+      "aliases": [
+        "hoàng sa",
+        "hoang sa"
+      ]
+    },
+    {
+      "name": "Phường Hội An",
+      "aliases": [
+        "hội an",
+        "hoi an",
+        "minh an",
+        "cẩm phô",
+        "sơn phong"
+      ]
+    },
+    {
+      "name": "Phường Hội An Đông",
+      "aliases": [
+        "hội an đông",
+        "cẩm nam",
+        "cẩm châu",
+        "cửa đại"
+      ]
+    },
+    {
+      "name": "Phường Hội An Tây",
+      "aliases": [
+        "hội an tây",
+        "cẩm an",
+        "thanh hà",
+        "cẩm hà"
+      ]
+    },
+    {
+      "name": "Phường Hương Trà",
+      "aliases": [
+        "hương trà",
+        "huong tra",
+        "hòa hương",
+        "tam thăng"
+      ]
+    },
+    {
+      "name": "Phường Liên Chiểu",
+      "aliases": [
+        "liên chiểu",
+        "lien chieu",
+        "hòa khánh bắc"
+      ]
+    },
+    {
+      "name": "Xã Nam Giang",
+      "aliases": [
+        "nam giang",
+        "nam giang"
+      ]
+    },
+    {
+      "name": "Xã Nam Trà My",
+      "aliases": [
+        "nam trà my",
+        "nam tra my"
+      ]
+    },
+    {
+      "name": "Phường Ngũ Hành Sơn",
+      "aliases": [
+        "ngũ hành sơn",
+        "ngu hanh son",
+        "mỹ an",
+        "khuê mỹ",
+        "hòa hải",
+        "hòa quý"
+      ]
+    },
+    {
+      "name": "Xã Nông Sơn",
+      "aliases": [
+        "nông sơn",
+        "nong son"
+      ]
+    },
+    {
+      "name": "Xã Núi Thành",
+      "aliases": [
+        "núi thành",
+        "nui thanh"
+      ]
+    },
+    {
+      "name": "Xã Phú Ninh",
+      "aliases": [
+        "phú ninh",
+        "phu ninh"
+      ]
+    },
+    {
+      "name": "Xã Phước Sơn",
+      "aliases": [
+        "phước sơn",
+        "phuoc son"
+      ]
+    },
+    {
+      "name": "Phường Quảng Phú",
+      "aliases": [
+        "quảng phú",
+        "quang phu",
+        "tân thạnh",
+        "hòa thuận",
+        "tam ngọc"
+      ]
+    },
+    {
+      "name": "Xã Quế Sơn",
+      "aliases": [
+        "quế sơn",
+        "que son"
+      ]
+    },
+    {
+      "name": "Phường Sơn Trà",
+      "aliases": [
+        "sơn trà",
+        "son tra",
+        "thọ quang",
+        "nại hiên đông",
+        "mân thái"
+      ]
+    },
+    {
+      "name": "Xã Tam Hải",
+      "aliases": [
+        "tam hải",
+        "tam hai"
+      ]
+    },
+    {
+      "name": "Phường Tam Kỳ",
+      "aliases": [
+        "tam kỳ",
+        "tam ky",
+        "an mỹ",
+        "an xuân",
+        "an sơn"
+      ]
+    },
+    {
+      "name": "Xã Tân Hiệp (Cù Lao Chàm)",
+      "aliases": [
+        "tân hiệp",
+        "tan hiep",
+        "cù lao chàm"
+      ]
+    },
+    {
+      "name": "Xã Tây Giang",
+      "aliases": [
+        "tây giang",
+        "tay giang"
+      ]
+    },
+    {
+      "name": "Phường Thanh Khê",
+      "aliases": [
+        "thanh khê",
+        "thanh khe",
+        "xuân hà",
+        "chính gián",
+        "thạc gián",
+        "thanh khê tây",
+        "thanh khê đông"
+      ]
+    },
+    {
+      "name": "Xã Thăng Bình",
+      "aliases": [
+        "thăng bình",
+        "thang binh"
+      ]
+    },
+    {
+      "name": "Xã Tiên Phước",
+      "aliases": [
+        "tiên phước",
+        "tien phuoc"
+      ]
+    }
+  ],
+  "Thành phố Hà Nội": [
+    {
+      "name": "Phường Ba Đình",
+      "aliases": [
+        "ba đình",
+        "ba dinh",
+        "quán thánh",
+        "trúc bạch",
+        "điện biên",
+        "đội cấn",
+        "kim mã"
+      ]
+    },
+    {
+      "name": "Xã Ba Vì",
+      "aliases": [
+        "ba vì",
+        "ba vi"
+      ]
+    },
+    {
+      "name": "Phường Bắc Từ Liêm",
+      "aliases": [
+        "bắc từ liêm",
+        "cổ nhuế",
+        "xuân đỉnh",
+        "phú diễn",
+        "minh khai",
+        "thụy phương",
+        "đông ngạc"
+      ]
+    },
+    {
+      "name": "Phường Cầu Giấy",
+      "aliases": [
+        "cầu giấy",
+        "cau giay",
+        "dịch vọng",
+        "dịch vọng hậu",
+        "nghĩa tân",
+        "nghĩa đô",
+        "quan hoa",
+        "yên hòa",
+        "trung hòa",
+        "mai dịch"
+      ]
+    },
+    {
+      "name": "Xã Chương Mỹ",
+      "aliases": [
+        "chương mỹ",
+        "chuong my"
+      ]
+    },
+    {
+      "name": "Phường Cửa Nam",
+      "aliases": [
+        "cửa nam",
+        "cua nam",
+        "hàng bài",
+        "phan chu trinh",
+        "trần hưng đạo",
+        "hàng bông",
+        "tràng tiền"
+      ]
+    },
+    {
+      "name": "Xã Đan Phượng",
+      "aliases": [
+        "đan phượng",
+        "dan phuong"
+      ]
+    },
+    {
+      "name": "Xã Đông Anh",
+      "aliases": [
+        "đông anh",
+        "dong anh"
+      ]
+    },
+    {
+      "name": "Phường Đống Đa",
+      "aliases": [
+        "đống đa",
+        "dong da",
+        "ô chợ dừa",
+        "văn miếu",
+        "quốc tử giám",
+        "hàng bột",
+        "láng thượng",
+        "láng hạ"
+      ]
+    },
+    {
+      "name": "Xã Gia Lâm",
+      "aliases": [
+        "gia lâm",
+        "gia lam"
+      ]
+    },
+    {
+      "name": "Phường Hà Đông",
+      "aliases": [
+        "hà đông",
+        "ha dong",
+        "quang trung",
+        "vạn phúc",
+        "mộ lao",
+        "hà cầu",
+        "dương nội",
+        "yên nghĩa",
+        "la khê",
+        "kiến hưng",
+        "phú lương"
+      ]
+    },
+    {
+      "name": "Phường Hai Bà Trưng",
+      "aliases": [
+        "hai bà trưng",
+        "hai ba trung",
+        "bạch mai",
+        "bách khoa",
+        "đồng tâm",
+        "lê đại hành",
+        "phố huế"
+      ]
+    },
+    {
+      "name": "Xã Hoài Đức",
+      "aliases": [
+        "hoài đức",
+        "hoai duc"
+      ]
+    },
+    {
+      "name": "Phường Hoàn Kiếm",
+      "aliases": [
+        "hoàn kiếm",
+        "hoan kiem",
+        "hàng bạc",
+        "hàng bồ",
+        "hàng buồm",
+        "hàng đào",
+        "hàng gai",
+        "hàng mã",
+        "lý thái tổ",
+        "đồng xuân"
+      ]
+    },
+    {
+      "name": "Phường Hoàng Mai",
+      "aliases": [
+        "hoàng mai",
+        "hoang mai",
+        "giáp bát",
+        "định công",
+        "hoàng liệt",
+        "yên sở",
+        "tân mai",
+        "tương mai",
+        "vĩnh hưng",
+        "lĩnh nam"
+      ]
+    },
+    {
+      "name": "Phường Kim Liên",
+      "aliases": [
+        "kim liên",
+        "kim lien",
+        "phương mai",
+        "khương thượng",
+        "trung tự",
+        "nam đồng"
+      ]
+    },
+    {
+      "name": "Phường Long Biên",
+      "aliases": [
+        "long biên",
+        "long bien",
+        "bồ đề",
+        "gia thụy",
+        "ngọc lâm",
+        "ngọc thụy",
+        "việt hưng",
+        "phúc đồng",
+        "sài đồng",
+        "thạch bàn"
+      ]
+    },
+    {
+      "name": "Xã Mê Linh",
+      "aliases": [
+        "mê linh",
+        "me linh"
+      ]
+    },
+    {
+      "name": "Xã Mỹ Đức",
+      "aliases": [
+        "mỹ đức",
+        "my duc"
+      ]
+    },
+    {
+      "name": "Phường Nam Từ Liêm",
+      "aliases": [
+        "nam từ liêm",
+        "mỹ đình",
+        "mễ trì",
+        "tây mỗ",
+        "đại mỗ",
+        "trung văn",
+        "phú đô",
+        "xuân phương"
+      ]
+    },
+    {
+      "name": "Phường Ngọc Hà",
+      "aliases": [
+        "ngọc hà",
+        "ngoc ha",
+        "vĩnh phúc",
+        "liễu giai",
+        "cống vị",
+        "ngọc khánh"
+      ]
+    },
+    {
+      "name": "Xã Phú Xuyên",
+      "aliases": [
+        "phú xuyên",
+        "phu xuyen"
+      ]
+    },
+    {
+      "name": "Xã Phúc Thọ",
+      "aliases": [
+        "phúc thọ",
+        "phuc tho"
+      ]
+    },
+    {
+      "name": "Xã Quốc Oai",
+      "aliases": [
+        "quốc oai",
+        "quoc oai"
+      ]
+    },
+    {
+      "name": "Xã Sóc Sơn",
+      "aliases": [
+        "sóc sơn",
+        "soc son"
+      ]
+    },
+    {
+      "name": "Phường Sơn Tây",
+      "aliases": [
+        "sơn tây",
+        "son tay",
+        "lê lợi",
+        "quang trung",
+        "phú thịnh",
+        "ngô quyền",
+        "trung hưng"
+      ]
+    },
+    {
+      "name": "Phường Tây Hồ",
+      "aliases": [
+        "tây hồ",
+        "tay ho",
+        "quảng an",
+        "nhật tân",
+        "tứ liên",
+        "yên phụ",
+        "bưởi",
+        "thụy khuê",
+        "xuân la"
+      ]
+    },
+    {
+      "name": "Xã Thạch Thất",
+      "aliases": [
+        "thạch thất",
+        "thach that"
+      ]
+    },
+    {
+      "name": "Xã Thanh Oai",
+      "aliases": [
+        "thanh oai",
+        "thanh oai"
+      ]
+    },
+    {
+      "name": "Xã Thanh Trì",
+      "aliases": [
+        "thanh trì",
+        "thanh tri"
+      ]
+    },
+    {
+      "name": "Phường Thanh Xuân",
+      "aliases": [
+        "thanh xuân",
+        "thanh xuan",
+        "nhân chính",
+        "khương đình",
+        "khương mai",
+        "khương trung",
+        "thanh xuân bắc",
+        "thanh xuân nam",
+        "hạ đình"
+      ]
+    },
+    {
+      "name": "Xã Thường Tín",
+      "aliases": [
+        "thường tín",
+        "thuong tin"
+      ]
+    },
+    {
+      "name": "Xã Ứng Hòa",
+      "aliases": [
+        "ứng hòa",
+        "ung hoa"
+      ]
+    }
+  ],
+  "Thành phố Hồ Chí Minh": [
+    {
+      "name": "Phường Bà Rịa",
+      "aliases": [
+        "bà rịa",
+        "ba ria"
+      ]
+    },
+    {
+      "name": "Phường Bàn Cờ",
+      "aliases": [
+        "bàn cờ",
+        "ban co",
+        "quận 3",
+        "võ thị sáu"
+      ]
+    },
+    {
+      "name": "Xã Bàu Bàng",
+      "aliases": [
+        "bàu bàng",
+        "bau bang"
+      ]
+    },
+    {
+      "name": "Phường Bến Cát",
+      "aliases": [
+        "bến cát",
+        "ben cat"
+      ]
+    },
+    {
+      "name": "Phường Bến Thành",
+      "aliases": [
+        "bến thành",
+        "ben thanh",
+        "phạm ngũ lão",
+        "cầu ông lãnh"
+      ]
+    },
+    {
+      "name": "Xã Bình Chánh",
+      "aliases": [
+        "bình chánh",
+        "binh chanh"
+      ]
+    },
+    {
+      "name": "Phường Bình Tân",
+      "aliases": [
+        "bình tân",
+        "binh tan",
+        "an lạc",
+        "bình hưng hòa",
+        "bình trị đông"
+      ]
+    },
+    {
+      "name": "Phường Bình Tây",
+      "aliases": [
+        "bình tây",
+        "binh tay",
+        "quận 6",
+        "bình tiên"
+      ]
+    },
+    {
+      "name": "Phường Bình Thạnh",
+      "aliases": [
+        "bình thạnh",
+        "binh thanh",
+        "bà chiểu",
+        "thanh đa",
+        "hàng xanh"
+      ]
+    },
+    {
+      "name": "Xã Cần Giờ",
+      "aliases": [
+        "cần giờ",
+        "can gio"
+      ]
+    },
+    {
+      "name": "Phường Cầu Ông Lãnh",
+      "aliases": [
+        "cầu ông lãnh",
+        "nguyễn cư trinh",
+        "cầu kho",
+        "cô giang"
+      ]
+    },
+    {
+      "name": "Phường Chánh Hưng",
+      "aliases": [
+        "chánh hưng",
+        "chanh hung",
+        "quận 8",
+        "rạch ông"
+      ]
+    },
+    {
+      "name": "Xã Châu Đức",
+      "aliases": [
+        "châu đức",
+        "chau duc"
+      ]
+    },
+    {
+      "name": "Phường Chợ Lớn",
+      "aliases": [
+        "chợ lớn",
+        "cho lon",
+        "quận 5",
+        "an đông"
+      ]
+    },
+    {
+      "name": "Xã Côn Đảo",
+      "aliases": [
+        "côn đảo",
+        "con dao"
+      ]
+    },
+    {
+      "name": "Xã Củ Chi",
+      "aliases": [
+        "củ chi",
+        "cu chi"
+      ]
+    },
+    {
+      "name": "Xã Dầu Tiếng",
+      "aliases": [
+        "dầu tiếng",
+        "dau tieng"
+      ]
+    },
+    {
+      "name": "Phường Dĩ An",
+      "aliases": [
+        "dĩ an",
+        "di an"
+      ]
+    },
+    {
+      "name": "Phường Gò Vấp",
+      "aliases": [
+        "gò vấp",
+        "go vap",
+        "hạnh thông",
+        "quang trung"
+      ]
+    },
+    {
+      "name": "Xã Hóc Môn",
+      "aliases": [
+        "hóc môn",
+        "hoc mon"
+      ]
+    },
+    {
+      "name": "Xã Long Thành",
+      "aliases": [
+        "long thành",
+        "long thanh"
+      ]
+    },
+    {
+      "name": "Xã Nhà Bè",
+      "aliases": [
+        "nhà bè",
+        "nha be"
+      ]
+    },
+    {
+      "name": "Phường Nhiêu Lộc",
+      "aliases": [
+        "nhiêu lộc",
+        "nhieu loc"
+      ]
+    },
+    {
+      "name": "Xã Nhơn Trạch",
+      "aliases": [
+        "nhơn trạch",
+        "nhon trach"
+      ]
+    },
+    {
+      "name": "Xã Phú Giáo",
+      "aliases": [
+        "phú giáo",
+        "phu giao"
+      ]
+    },
+    {
+      "name": "Phường Phú Mỹ",
+      "aliases": [
+        "phú mỹ",
+        "phu my"
+      ]
+    },
+    {
+      "name": "Phường Phú Nhuận",
+      "aliases": [
+        "phú nhuận",
+        "phu nhuan"
+      ]
+    },
+    {
+      "name": "Phường Quận 10",
+      "aliases": [
+        "quận 10",
+        "quan 10"
+      ]
+    },
+    {
+      "name": "Phường Quận 11",
+      "aliases": [
+        "quận 11",
+        "quan 11",
+        "đầm sen"
+      ]
+    },
+    {
+      "name": "Phường Quận 12",
+      "aliases": [
+        "quận 12",
+        "quan 12",
+        "thạnh lộc",
+        "an phú đông",
+        "tân thới hiệp",
+        "hiệp thành"
+      ]
+    },
+    {
+      "name": "Phường Quận 7",
+      "aliases": [
+        "quận 7",
+        "quan 7",
+        "tân phong",
+        "phú mỹ hưng",
+        "tân quy",
+        "tân kiểng"
+      ]
+    },
+    {
+      "name": "Phường Sài Gòn",
+      "aliases": [
+        "sài gòn",
+        "sai gon",
+        "bến nghé",
+        "ben nghe",
+        "đa kao",
+        "nguyễn thái bình"
+      ]
+    },
+    {
+      "name": "Phường Tân Bình",
+      "aliases": [
+        "tân bình",
+        "tan binh",
+        "bảy hiền",
+        "phạm văn hai"
+      ]
+    },
+    {
+      "name": "Phường Tân Định",
+      "aliases": [
+        "tân định",
+        "tan dinh"
+      ]
+    },
+    {
+      "name": "Phường Tân Phú",
+      "aliases": [
+        "tân phú",
+        "tan phu",
+        "tây thạnh",
+        "phú thọ hòa"
+      ]
+    },
+    {
+      "name": "Phường Tân Uyên",
+      "aliases": [
+        "tân uyên",
+        "tan uyen"
+      ]
+    },
+    {
+      "name": "Phường Thủ Dầu Một",
+      "aliases": [
+        "thủ dầu một",
+        "thu dau mot"
+      ]
+    },
+    {
+      "name": "Phường Thủ Đức",
+      "aliases": [
+        "thủ đức",
+        "thu duc",
+        "thảo điền",
+        "an phú",
+        "linh trung",
+        "hiệp bình chánh"
+      ]
+    },
+    {
+      "name": "Phường Thuận An",
+      "aliases": [
+        "thuận an",
+        "thuan an",
+        "lái thiêu",
+        "an phú"
+      ]
+    },
+    {
+      "name": "Phường Vũng Tàu",
+      "aliases": [
+        "vũng tàu",
+        "vung tau",
+        "bãi trước",
+        "bãi sau"
+      ]
+    },
+    {
+      "name": "Phường Xóm Chiếu",
+      "aliases": [
+        "xóm chiếu",
+        "xom chieu",
+        "quận 4",
+        "khánh hội",
+        "vĩnh hội"
+      ]
+    },
+    {
+      "name": "Phường Xuân Hòa",
+      "aliases": [
+        "xuân hòa",
+        "xuan hoa"
+      ]
+    },
+    {
+      "name": "Xã Xuyên Mộc",
+      "aliases": [
+        "xuyên mộc",
+        "xuyen moc"
+      ]
+    }
+  ],
+  "Thành phố Hải Phòng": [
+    {
+      "name": "Xã An Dương",
+      "aliases": [
+        "an dương",
+        "an duong"
+      ]
+    },
+    {
+      "name": "Xã An Lão",
+      "aliases": [
+        "an lão",
+        "an lao"
+      ]
+    },
+    {
+      "name": "Xã Bạch Long Vĩ",
+      "aliases": [
+        "bạch long vĩ",
+        "bach long vi"
+      ]
+    },
+    {
+      "name": "Xã Bình Giang",
+      "aliases": [
+        "bình giang",
+        "binh giang"
+      ]
+    },
+    {
+      "name": "Xã Cát Hải",
+      "aliases": [
+        "cát hải",
+        "cat hai",
+        "cát bà"
+      ]
+    },
+    {
+      "name": "Xã Cẩm Giàng",
+      "aliases": [
+        "cẩm giàng",
+        "cam giang"
+      ]
+    },
+    {
+      "name": "Phường Chí Linh",
+      "aliases": [
+        "chí linh",
+        "chi linh"
+      ]
+    },
+    {
+      "name": "Phường Dương Kinh",
+      "aliases": [
+        "dương kinh",
+        "duong kinh"
+      ]
+    },
+    {
+      "name": "Phường Đồ Sơn",
+      "aliases": [
+        "đồ sơn",
+        "do son"
+      ]
+    },
+    {
+      "name": "Xã Gia Lộc",
+      "aliases": [
+        "gia lộc",
+        "gia loc"
+      ]
+    },
+    {
+      "name": "Phường Hải An",
+      "aliases": [
+        "hải an",
+        "hai an"
+      ]
+    },
+    {
+      "name": "Phường Hải Dương",
+      "aliases": [
+        "hải dương",
+        "hai duong"
+      ]
+    },
+    {
+      "name": "Phường Hồng Bàng",
+      "aliases": [
+        "hồng bàng",
+        "hong bang"
+      ]
+    },
+    {
+      "name": "Phường Kiến An",
+      "aliases": [
+        "kiến an",
+        "kien an"
+      ]
+    },
+    {
+      "name": "Xã Kiến Thụy",
+      "aliases": [
+        "kiến thụy",
+        "kien thuy"
+      ]
+    },
+    {
+      "name": "Xã Kim Thành",
+      "aliases": [
+        "kim thành",
+        "kim thanh"
+      ]
+    },
+    {
+      "name": "Phường Kinh Môn",
+      "aliases": [
+        "kinh môn",
+        "kinh mon"
+      ]
+    },
+    {
+      "name": "Phường Lê Chân",
+      "aliases": [
+        "lê chân",
+        "le chan"
+      ]
+    },
+    {
+      "name": "Xã Nam Sách",
+      "aliases": [
+        "nam sách",
+        "nam sach"
+      ]
+    },
+    {
+      "name": "Phường Ngô Quyền",
+      "aliases": [
+        "ngô quyền",
+        "ngo quyen"
+      ]
+    },
+    {
+      "name": "Xã Ninh Giang",
+      "aliases": [
+        "ninh giang",
+        "ninh giang"
+      ]
+    },
+    {
+      "name": "Xã Thanh Hà",
+      "aliases": [
+        "thanh hà",
+        "thanh ha"
+      ]
+    },
+    {
+      "name": "Xã Thanh Miện",
+      "aliases": [
+        "thanh miện",
+        "thanh mien"
+      ]
+    },
+    {
+      "name": "Phường Thủy Nguyên",
+      "aliases": [
+        "thủy nguyên",
+        "thuy nguyen"
+      ]
+    },
+    {
+      "name": "Xã Tiên Lãng",
+      "aliases": [
+        "tiên lãng",
+        "tien lang"
+      ]
+    },
+    {
+      "name": "Xã Tứ Kỳ",
+      "aliases": [
+        "tứ kỳ",
+        "tu ky"
+      ]
+    },
+    {
+      "name": "Xã Vĩnh Bảo",
+      "aliases": [
+        "vĩnh bảo",
+        "vinh bao"
+      ]
+    }
+  ],
+  "Thành phố Cần Thơ": [
+    {
+      "name": "Phường Bình Thủy",
+      "aliases": [
+        "bình thủy",
+        "binh thuy",
+        "trà nóc",
+        "an thới"
+      ]
+    },
+    {
+      "name": "Phường Cái Răng",
+      "aliases": [
+        "cái răng",
+        "cai rang",
+        "lê bình",
+        "hưng phú"
+      ]
+    },
+    {
+      "name": "Xã Châu Thành",
+      "aliases": [
+        "châu thành",
+        "chau thanh"
+      ]
+    },
+    {
+      "name": "Xã Cờ Đỏ",
+      "aliases": [
+        "cờ đỏ",
+        "co do"
+      ]
+    },
+    {
+      "name": "Xã Cù Lao Dung",
+      "aliases": [
+        "cù lao dung",
+        "cu lao dung"
+      ]
+    },
+    {
+      "name": "Xã Kế Sách",
+      "aliases": [
+        "kế sách",
+        "ke sach"
+      ]
+    },
+    {
+      "name": "Phường Long Mỹ",
+      "aliases": [
+        "long mỹ",
+        "long my"
+      ]
+    },
+    {
+      "name": "Xã Mỹ Tú",
+      "aliases": [
+        "mỹ tú",
+        "my tu"
+      ]
+    },
+    {
+      "name": "Xã Mỹ Xuyên",
+      "aliases": [
+        "mỹ xuyên",
+        "my xuyen"
+      ]
+    },
+    {
+      "name": "Phường Ngã Bảy",
+      "aliases": [
+        "ngã bảy",
+        "nga bay"
+      ]
+    },
+    {
+      "name": "Phường Ngã Năm",
+      "aliases": [
+        "ngã năm",
+        "nga nam"
+      ]
+    },
+    {
+      "name": "Phường Ninh Kiều",
+      "aliases": [
+        "ninh kiều",
+        "ninh kieu",
+        "an cư",
+        "tân an",
+        "xuân khánh"
+      ]
+    },
+    {
+      "name": "Phường Ô Môn",
+      "aliases": [
+        "ô môn",
+        "o mon",
+        "châu văn liêm"
+      ]
+    },
+    {
+      "name": "Xã Phong Điền",
+      "aliases": [
+        "phong điền",
+        "phong dien"
+      ]
+    },
+    {
+      "name": "Xã Phụng Hiệp",
+      "aliases": [
+        "phụng hiệp",
+        "phung hiep"
+      ]
+    },
+    {
+      "name": "Phường Sóc Trăng",
+      "aliases": [
+        "sóc trăng",
+        "soc trang"
+      ]
+    },
+    {
+      "name": "Xã Thạnh Trị",
+      "aliases": [
+        "thạnh trị",
+        "thanh tri"
+      ]
+    },
+    {
+      "name": "Phường Thốt Nốt",
+      "aliases": [
+        "thốt nốt",
+        "thot not",
+        "thuận an"
+      ]
+    },
+    {
+      "name": "Xã Thới Lai",
+      "aliases": [
+        "thới lai",
+        "thoi lai"
+      ]
+    },
+    {
+      "name": "Xã Trần Đề",
+      "aliases": [
+        "trần đề",
+        "tran de"
+      ]
+    },
+    {
+      "name": "Phường Vị Thanh",
+      "aliases": [
+        "vị thanh",
+        "vi thanh"
+      ]
+    },
+    {
+      "name": "Phường Vĩnh Châu",
+      "aliases": [
+        "vĩnh châu",
+        "vinh chau"
+      ]
+    },
+    {
+      "name": "Xã Vĩnh Thạnh",
+      "aliases": [
+        "vĩnh thạnh",
+        "vinh thanh"
+      ]
+    }
+  ],
+  "Thành phố Huế": [
+    {
+      "name": "Xã A Lưới",
+      "aliases": [
+        "a lưới",
+        "a luoi"
+      ]
+    },
+    {
+      "name": "Phường An Cựu",
+      "aliases": [
+        "an cựu",
+        "an cuu"
+      ]
+    },
+    {
+      "name": "Phường An Đông",
+      "aliases": [
+        "an đông",
+        "an dong"
+      ]
+    },
+    {
+      "name": "Phường Hương Long",
+      "aliases": [
+        "hương long",
+        "huong long"
+      ]
+    },
+    {
+      "name": "Phường Hương Thủy",
+      "aliases": [
+        "hương thủy",
+        "huong thuy"
+      ]
+    },
+    {
+      "name": "Phường Hương Trà",
+      "aliases": [
+        "hương trà",
+        "huong tra"
+      ]
+    },
+    {
+      "name": "Phường Kim Long",
+      "aliases": [
+        "kim long",
+        "kim long"
+      ]
+    },
+    {
+      "name": "Xã Nam Đông",
+      "aliases": [
+        "nam đông",
+        "nam dong"
+      ]
+    },
+    {
+      "name": "Xã Phong Điền",
+      "aliases": [
+        "phong điền",
+        "phong dien"
+      ]
+    },
+    {
+      "name": "Phường Phú Hội",
+      "aliases": [
+        "phú hội",
+        "phu hoi"
+      ]
+    },
+    {
+      "name": "Xã Phú Lộc",
+      "aliases": [
+        "phú lộc",
+        "phu loc",
+        "lăng cô"
+      ]
+    },
+    {
+      "name": "Xã Phú Vang",
+      "aliases": [
+        "phú vang",
+        "phu vang"
+      ]
+    },
+    {
+      "name": "Xã Quảng Điền",
+      "aliases": [
+        "quảng điền",
+        "quang dien"
+      ]
+    },
+    {
+      "name": "Phường Tây Lộc",
+      "aliases": [
+        "tây lộc",
+        "tay loc"
+      ]
+    },
+    {
+      "name": "Phường Thuận Lộc",
+      "aliases": [
+        "thuận lộc",
+        "thuan loc"
+      ]
+    },
+    {
+      "name": "Phường Thuận Thành",
+      "aliases": [
+        "thuận thành",
+        "thuan thanh"
+      ]
+    },
+    {
+      "name": "Phường Thủy Biều",
+      "aliases": [
+        "thủy biều",
+        "thuy bieu"
+      ]
+    },
+    {
+      "name": "Phường Thủy Xuân",
+      "aliases": [
+        "thủy xuân",
+        "thuy xuan"
+      ]
+    },
+    {
+      "name": "Phường Vĩnh Ninh",
+      "aliases": [
+        "vĩnh ninh",
+        "vinh ninh"
+      ]
+    }
+  ],
+  "Tỉnh An Giang": [
+    {
+      "name": "Xã An Phú",
+      "aliases": [
+        "an phú"
+      ]
+    },
+    {
+      "name": "Phường Châu Đốc",
+      "aliases": [
+        "châu đốc",
+        "chau doc"
+      ]
+    },
+    {
+      "name": "Xã Châu Phú",
+      "aliases": [
+        "châu phú"
+      ]
+    },
+    {
+      "name": "Xã Chợ Mới",
+      "aliases": [
+        "chợ mới"
+      ]
+    },
+    {
+      "name": "Xã Giồng Riềng",
+      "aliases": [
+        "giồng riềng"
+      ]
+    },
+    {
+      "name": "Xã Gò Quao",
+      "aliases": [
+        "gò quao"
+      ]
+    },
+    {
+      "name": "Phường Hà Tiên",
+      "aliases": [
+        "hà tiên",
+        "ha tien"
+      ]
+    },
+    {
+      "name": "Xã Hòn Đất",
+      "aliases": [
+        "hòn đất"
+      ]
+    },
+    {
+      "name": "Xã Kiên Lương",
+      "aliases": [
+        "kiên lương"
+      ]
+    },
+    {
+      "name": "Phường Long Xuyên",
+      "aliases": [
+        "long xuyên",
+        "long xuyen"
+      ]
+    },
+    {
+      "name": "Phường Phú Quốc",
+      "aliases": [
+        "phú quốc",
+        "phu quoc",
+        "dương đông",
+        "an thới"
+      ]
+    },
+    {
+      "name": "Phường Rạch Giá",
+      "aliases": [
+        "rạch giá",
+        "rach gia"
+      ]
+    },
+    {
+      "name": "Phường Tân Châu",
+      "aliases": [
+        "tân châu",
+        "tan chau"
+      ]
+    },
+    {
+      "name": "Xã Thoại Sơn",
+      "aliases": [
+        "thoại sơn"
+      ]
+    },
+    {
+      "name": "Phường Tịnh Biên",
+      "aliases": [
+        "tịnh biên",
+        "tinh bien"
+      ]
+    },
+    {
+      "name": "Xã Tri Tôn",
+      "aliases": [
+        "tri tôn"
+      ]
+    },
+    {
+      "name": "Xã U Minh Thượng",
+      "aliases": [
+        "u minh thượng"
+      ]
+    }
+  ],
+  "Tỉnh Bắc Ninh": [
+    {
+      "name": "Phường Bắc Giang",
+      "aliases": [
+        "bắc giang",
+        "bac giang"
+      ]
+    },
+    {
+      "name": "Phường Bắc Ninh",
+      "aliases": [
+        "bắc ninh",
+        "bac ninh"
+      ]
+    },
+    {
+      "name": "Xã Gia Bình",
+      "aliases": [
+        "gia bình"
+      ]
+    },
+    {
+      "name": "Xã Hiệp Hòa",
+      "aliases": [
+        "hiệp hòa"
+      ]
+    },
+    {
+      "name": "Xã Lạng Giang",
+      "aliases": [
+        "lạng giang"
+      ]
+    },
+    {
+      "name": "Xã Lục Nam",
+      "aliases": [
+        "lục nam"
+      ]
+    },
+    {
+      "name": "Xã Lục Ngạn",
+      "aliases": [
+        "lục ngạn"
+      ]
+    },
+    {
+      "name": "Xã Lương Tài",
+      "aliases": [
+        "lương tài"
+      ]
+    },
+    {
+      "name": "Phường Quế Võ",
+      "aliases": [
+        "quế võ",
+        "que vo"
+      ]
+    },
+    {
+      "name": "Xã Sơn Động",
+      "aliases": [
+        "sơn động"
+      ]
+    },
+    {
+      "name": "Xã Tân Yên",
+      "aliases": [
+        "tân yên"
+      ]
+    },
+    {
+      "name": "Phường Thuận Thành",
+      "aliases": [
+        "thuận thành",
+        "thuan thanh"
+      ]
+    },
+    {
+      "name": "Xã Tiên Du",
+      "aliases": [
+        "tiên du"
+      ]
+    },
+    {
+      "name": "Phường Từ Sơn",
+      "aliases": [
+        "từ sơn",
+        "tu son"
+      ]
+    },
+    {
+      "name": "Phường Việt Yên",
+      "aliases": [
+        "việt yên",
+        "viet yen"
+      ]
+    },
+    {
+      "name": "Phường Yên Dũng",
+      "aliases": [
+        "yên dũng",
+        "yen dung"
+      ]
+    },
+    {
+      "name": "Xã Yên Phong",
+      "aliases": [
+        "yên phong"
+      ]
+    },
+    {
+      "name": "Xã Yên Thế",
+      "aliases": [
+        "yên thế"
+      ]
+    }
+  ],
+  "Tỉnh Cà Mau": [
+    {
+      "name": "Phường Bạc Liêu",
+      "aliases": [
+        "bạc liêu",
+        "bac lieu"
+      ]
+    },
+    {
+      "name": "Phường Cà Mau",
+      "aliases": [
+        "cà mau",
+        "ca mau"
+      ]
+    },
+    {
+      "name": "Xã Cái Nước",
+      "aliases": [
+        "cái nước"
+      ]
+    },
+    {
+      "name": "Xã Đầm Dơi",
+      "aliases": [
+        "đầm dơi"
+      ]
+    },
+    {
+      "name": "Xã Đông Hải",
+      "aliases": [
+        "đông hải"
+      ]
+    },
+    {
+      "name": "Phường Giá Rai",
+      "aliases": [
+        "giá rai",
+        "gia rai"
+      ]
+    },
+    {
+      "name": "Xã Hồng Dân",
+      "aliases": [
+        "hồng dân"
+      ]
+    },
+    {
+      "name": "Xã Năm Căn",
+      "aliases": [
+        "năm căn"
+      ]
+    },
+    {
+      "name": "Xã Ngọc Hiển",
+      "aliases": [
+        "ngọc hiển",
+        "đất mũi"
+      ]
+    },
+    {
+      "name": "Xã Phước Long",
+      "aliases": [
+        "phước long"
+      ]
+    },
+    {
+      "name": "Xã Thới Bình",
+      "aliases": [
+        "thới bình"
+      ]
+    },
+    {
+      "name": "Xã Trần Văn Thời",
+      "aliases": [
+        "trần văn thời"
+      ]
+    },
+    {
+      "name": "Xã U Minh",
+      "aliases": [
+        "u minh"
+      ]
+    },
+    {
+      "name": "Xã Vĩnh Lợi",
+      "aliases": [
+        "vĩnh lợi"
+      ]
+    }
+  ],
+  "Tỉnh Cao Bằng": [
+    {
+      "name": "Xã Bảo Lạc",
+      "aliases": [
+        "bảo lạc"
+      ]
+    },
+    {
+      "name": "Xã Bảo Lâm",
+      "aliases": [
+        "bảo lâm"
+      ]
+    },
+    {
+      "name": "Phường Cao Bằng",
+      "aliases": [
+        "cao bằng",
+        "thục chính",
+        "sông bằng",
+        "sông hiến",
+        "hợp giang"
+      ]
+    },
+    {
+      "name": "Xã Hạ Lang",
+      "aliases": [
+        "hạ lang"
+      ]
+    },
+    {
+      "name": "Xã Hà Quảng",
+      "aliases": [
+        "hà quảng"
+      ]
+    },
+    {
+      "name": "Xã Hòa An",
+      "aliases": [
+        "hòa an"
+      ]
+    },
+    {
+      "name": "Xã Nguyên Bình",
+      "aliases": [
+        "nguyên bình"
+      ]
+    },
+    {
+      "name": "Xã Quảng Hòa",
+      "aliases": [
+        "quảng hòa"
+      ]
+    },
+    {
+      "name": "Xã Thạch An",
+      "aliases": [
+        "thạch an"
+      ]
+    },
+    {
+      "name": "Xã Trùng Khánh",
+      "aliases": [
+        "trùng khánh"
+      ]
+    }
+  ],
+  "Tỉnh Đắk Lắk": [
+    {
+      "name": "Phường Buôn Hồ",
+      "aliases": [
+        "buôn hồ",
+        "buon ho"
+      ]
+    },
+    {
+      "name": "Phường Buôn Ma Thuột",
+      "aliases": [
+        "buôn ma thuột",
+        "buon ma thuot",
+        "tân an",
+        "thắng lợi"
+      ]
+    },
+    {
+      "name": "Xã Cư Kuin",
+      "aliases": [
+        "cư kuin"
+      ]
+    },
+    {
+      "name": "Xã Cư M’gar",
+      "aliases": [
+        "cư mgar"
+      ]
+    },
+    {
+      "name": "Phường Đông Hòa",
+      "aliases": [
+        "đông hòa",
+        "dong hoa"
+      ]
+    },
+    {
+      "name": "Xã Đồng Xuân",
+      "aliases": [
+        "đồng xuân"
+      ]
+    },
+    {
+      "name": "Xã Ea H’leo",
+      "aliases": [
+        "ea hleo"
+      ]
+    },
+    {
+      "name": "Xã Ea Kar",
+      "aliases": [
+        "ea kar"
+      ]
+    },
+    {
+      "name": "Xã Ea Súp",
+      "aliases": [
+        "ea súp"
+      ]
+    },
+    {
+      "name": "Xã Krông Ana",
+      "aliases": [
+        "krông ana"
+      ]
+    },
+    {
+      "name": "Xã Krông Bông",
+      "aliases": [
+        "krông bông"
+      ]
+    },
+    {
+      "name": "Xã Krông Buk",
+      "aliases": [
+        "krông buk"
+      ]
+    },
+    {
+      "name": "Xã Krông Năng",
+      "aliases": [
+        "krông năng"
+      ]
+    },
+    {
+      "name": "Xã Krông Pắc",
+      "aliases": [
+        "krông pắc"
+      ]
+    },
+    {
+      "name": "Xã Lắk",
+      "aliases": [
+        "lắk"
+      ]
+    },
+    {
+      "name": "Xã M’Đrắk",
+      "aliases": [
+        "mđrắk"
+      ]
+    },
+    {
+      "name": "Xã Phú Hòa",
+      "aliases": [
+        "phú hòa"
+      ]
+    },
+    {
+      "name": "Phường Sông Cầu",
+      "aliases": [
+        "sông cầu",
+        "song cau"
+      ]
+    },
+    {
+      "name": "Xã Sông Hinh",
+      "aliases": [
+        "sông hinh"
+      ]
+    },
+    {
+      "name": "Xã Sơn Hòa",
+      "aliases": [
+        "sơn hòa"
+      ]
+    },
+    {
+      "name": "Xã Tây Hòa",
+      "aliases": [
+        "tây hòa"
+      ]
+    },
+    {
+      "name": "Xã Tuy An",
+      "aliases": [
+        "tuy an"
+      ]
+    },
+    {
+      "name": "Phường Tuy Hòa",
+      "aliases": [
+        "tuy hòa",
+        "tuy hoa"
+      ]
+    }
+  ],
+  "Tỉnh Điện Biên": [
+    {
+      "name": "Xã Điện Biên",
+      "aliases": [
+        "điện biên"
+      ]
+    },
+    {
+      "name": "Xã Điện Biên Đông",
+      "aliases": [
+        "điện biên đông"
+      ]
+    },
+    {
+      "name": "Phường Điện Biên Phủ",
+      "aliases": [
+        "điện biên phủ",
+        "mường thanh",
+        "nam thanh",
+        "noong bua"
+      ]
+    },
+    {
+      "name": "Xã Mường Ảng",
+      "aliases": [
+        "mường ảng"
+      ]
+    },
+    {
+      "name": "Xã Mường Chà",
+      "aliases": [
+        "mường chà"
+      ]
+    },
+    {
+      "name": "Phường Mường Lay",
+      "aliases": [
+        "mường lay"
+      ]
+    },
+    {
+      "name": "Xã Mường Nhé",
+      "aliases": [
+        "mường nhé"
+      ]
+    },
+    {
+      "name": "Xã Nậm Pồ",
+      "aliases": [
+        "nậm pồ"
+      ]
+    },
+    {
+      "name": "Xã Tủa Chùa",
+      "aliases": [
+        "tủa chùa"
+      ]
+    },
+    {
+      "name": "Xã Tuần Giáo",
+      "aliases": [
+        "tuần giáo"
+      ]
+    }
+  ],
+  "Tỉnh Đồng Nai": [
+    {
+      "name": "Phường Biên Hòa",
+      "aliases": [
+        "biên hòa",
+        "bien hoa",
+        "trảng dài",
+        "tân phong",
+        "hố nai",
+        "tam hiệp"
+      ]
+    },
+    {
+      "name": "Phường Bình Long",
+      "aliases": [
+        "bình long",
+        "binh long"
+      ]
+    },
+    {
+      "name": "Xã Bù Đăng",
+      "aliases": [
+        "bù đăng"
+      ]
+    },
+    {
+      "name": "Xã Bù Đốp",
+      "aliases": [
+        "bù đốp"
+      ]
+    },
+    {
+      "name": "Xã Bù Gia Mập",
+      "aliases": [
+        "bù gia mập"
+      ]
+    },
+    {
+      "name": "Xã Cẩm Mỹ",
+      "aliases": [
+        "cẩm mỹ"
+      ]
+    },
+    {
+      "name": "Phường Chơn Thành",
+      "aliases": [
+        "chơn thành",
+        "chon thanh"
+      ]
+    },
+    {
+      "name": "Xã Định Quán",
+      "aliases": [
+        "định quán"
+      ]
+    },
+    {
+      "name": "Xã Đồng Phú",
+      "aliases": [
+        "đồng phú"
+      ]
+    },
+    {
+      "name": "Phường Đồng Xoài",
+      "aliases": [
+        "đồng xoài",
+        "dong xoai"
+      ]
+    },
+    {
+      "name": "Xã Hớn Quản",
+      "aliases": [
+        "hớn quản"
+      ]
+    },
+    {
+      "name": "Phường Long Khánh",
+      "aliases": [
+        "long khánh",
+        "long khanh"
+      ]
+    },
+    {
+      "name": "Xã Long Thành",
+      "aliases": [
+        "long thành"
+      ]
+    },
+    {
+      "name": "Xã Lộc Ninh",
+      "aliases": [
+        "lộc ninh"
+      ]
+    },
+    {
+      "name": "Xã Nhơn Trạch",
+      "aliases": [
+        "nhơn trạch"
+      ]
+    },
+    {
+      "name": "Xã Phú Riềng",
+      "aliases": [
+        "phú riềng"
+      ]
+    },
+    {
+      "name": "Phường Phước Long",
+      "aliases": [
+        "phước long",
+        "phuoc long"
+      ]
+    },
+    {
+      "name": "Xã Tân Phú",
+      "aliases": [
+        "tân phú"
+      ]
+    },
+    {
+      "name": "Xã Thống Nhất",
+      "aliases": [
+        "thống nhất"
+      ]
+    },
+    {
+      "name": "Xã Trảng Bom",
+      "aliases": [
+        "trảng bom"
+      ]
+    },
+    {
+      "name": "Xã Vĩnh Cửu",
+      "aliases": [
+        "vĩnh cửu"
+      ]
+    },
+    {
+      "name": "Xã Xuân Lộc",
+      "aliases": [
+        "xuân lộc"
+      ]
+    }
+  ],
+  "Tỉnh Đồng Tháp": [
+    {
+      "name": "Xã Cái Bè",
+      "aliases": [
+        "cái bè"
+      ]
+    },
+    {
+      "name": "Phường Cai Lậy",
+      "aliases": [
+        "cai lậy",
+        "cai lay"
+      ]
+    },
+    {
+      "name": "Phường Cao Lãnh",
+      "aliases": [
+        "cao lãnh",
+        "cao lanh"
+      ]
+    },
+    {
+      "name": "Xã Châu Thành",
+      "aliases": [
+        "châu thành"
+      ]
+    },
+    {
+      "name": "Xã Chợ Gạo",
+      "aliases": [
+        "chợ gạo"
+      ]
+    },
+    {
+      "name": "Phường Gò Công",
+      "aliases": [
+        "gò công",
+        "go cong"
+      ]
+    },
+    {
+      "name": "Xã Gò Công Đông",
+      "aliases": [
+        "gò công đông"
+      ]
+    },
+    {
+      "name": "Xã Gò Công Tây",
+      "aliases": [
+        "gò công tây"
+      ]
+    },
+    {
+      "name": "Phường Hồng Ngự",
+      "aliases": [
+        "hồng ngự",
+        "hong ngu"
+      ]
+    },
+    {
+      "name": "Xã Lai Vung",
+      "aliases": [
+        "lai vung"
+      ]
+    },
+    {
+      "name": "Xã Lấp Vò",
+      "aliases": [
+        "lấp vò"
+      ]
+    },
+    {
+      "name": "Phường Mỹ Tho",
+      "aliases": [
+        "mỹ tho",
+        "my tho"
+      ]
+    },
+    {
+      "name": "Phường Sa Đéc",
+      "aliases": [
+        "sa đéc",
+        "sa dec"
+      ]
+    },
+    {
+      "name": "Xã Tam Nông",
+      "aliases": [
+        "tam nông"
+      ]
+    },
+    {
+      "name": "Xã Tân Hồng",
+      "aliases": [
+        "tân hồng"
+      ]
+    },
+    {
+      "name": "Xã Tân Phú Đông",
+      "aliases": [
+        "tân phú đông"
+      ]
+    },
+    {
+      "name": "Xã Thanh Bình",
+      "aliases": [
+        "thanh bình"
+      ]
+    },
+    {
+      "name": "Xã Tháp Mười",
+      "aliases": [
+        "tháp mười"
+      ]
+    }
+  ],
+  "Tỉnh Gia Lai": [
+    {
+      "name": "Phường An Khê",
+      "aliases": [
+        "an khê",
+        "an khe"
+      ]
+    },
+    {
+      "name": "Xã An Lão",
+      "aliases": [
+        "an lão"
+      ]
+    },
+    {
+      "name": "Phường An Nhơn",
+      "aliases": [
+        "an nhơn",
+        "an nhon"
+      ]
+    },
+    {
+      "name": "Phường Ayun Pa",
+      "aliases": [
+        "ayun pa"
+      ]
+    },
+    {
+      "name": "Xã Chư Păh",
+      "aliases": [
+        "chư păh"
+      ]
+    },
+    {
+      "name": "Xã Chư Prông",
+      "aliases": [
+        "chư prông"
+      ]
+    },
+    {
+      "name": "Xã Chư Pưh",
+      "aliases": [
+        "chư pưh"
+      ]
+    },
+    {
+      "name": "Xã Chư Sê",
+      "aliases": [
+        "chư sê"
+      ]
+    },
+    {
+      "name": "Xã Đak Đoa",
+      "aliases": [
+        "đak đoa"
+      ]
+    },
+    {
+      "name": "Xã Đức Cơ",
+      "aliases": [
+        "đức cơ"
+      ]
+    },
+    {
+      "name": "Xã Hoài Ân",
+      "aliases": [
+        "hoài ân"
+      ]
+    },
+    {
+      "name": "Phường Hoài Nhơn",
+      "aliases": [
+        "hoài nhơn",
+        "hoai nhon"
+      ]
+    },
+    {
+      "name": "Xã Ia Grai",
+      "aliases": [
+        "ia grai"
+      ]
+    },
+    {
+      "name": "Xã Kông Chro",
+      "aliases": [
+        "kông chro"
+      ]
+    },
+    {
+      "name": "Xã Krông Pa",
+      "aliases": [
+        "krông pa"
+      ]
+    },
+    {
+      "name": "Xã Mang Yang",
+      "aliases": [
+        "mang yang"
+      ]
+    },
+    {
+      "name": "Xã Phù Cát",
+      "aliases": [
+        "phù cát"
+      ]
+    },
+    {
+      "name": "Xã Phù Mỹ",
+      "aliases": [
+        "phù mỹ"
+      ]
+    },
+    {
+      "name": "Xã Phú Thiện",
+      "aliases": [
+        "phú thiện"
+      ]
+    },
+    {
+      "name": "Phường Pleiku",
+      "aliases": [
+        "pleiku",
+        "hoa lư",
+        "yên đỗ",
+        "diên hồng",
+        "thống nhất"
+      ]
+    },
+    {
+      "name": "Phường Quy Nhơn",
+      "aliases": [
+        "quy nhơn",
+        "quy nhon",
+        "nguyễn văn cừ",
+        "ngô mây"
+      ]
+    },
+    {
+      "name": "Xã Tây Sơn",
+      "aliases": [
+        "tây sơn"
+      ]
+    },
+    {
+      "name": "Xã Tuy Phước",
+      "aliases": [
+        "tuy phước"
+      ]
+    },
+    {
+      "name": "Xã Vân Canh",
+      "aliases": [
+        "vân canh"
+      ]
+    },
+    {
+      "name": "Xã Vĩnh Thạnh",
+      "aliases": [
+        "vĩnh thạnh"
+      ]
+    }
+  ],
+  "Tỉnh Hà Tĩnh": [
+    {
+      "name": "Xã Can Lộc",
+      "aliases": [
+        "can lộc"
+      ]
+    },
+    {
+      "name": "Xã Cẩm Xuyên",
+      "aliases": [
+        "cẩm xuyên"
+      ]
+    },
+    {
+      "name": "Xã Đức Thọ",
+      "aliases": [
+        "đức thọ"
+      ]
+    },
+    {
+      "name": "Phường Hà Tĩnh",
+      "aliases": [
+        "hà tĩnh",
+        "ha tinh",
+        "bắc hà",
+        "nam hà",
+        "trần phú"
+      ]
+    },
+    {
+      "name": "Phường Hồng Lĩnh",
+      "aliases": [
+        "hồng lĩnh",
+        "hong linh"
+      ]
+    },
+    {
+      "name": "Xã Hương Khê",
+      "aliases": [
+        "hương khê"
+      ]
+    },
+    {
+      "name": "Xã Hương Sơn",
+      "aliases": [
+        "hương sơn"
+      ]
+    },
+    {
+      "name": "Phường Kỳ Anh",
+      "aliases": [
+        "kỳ anh",
+        "ky anh",
+        "vũng áng"
+      ]
+    },
+    {
+      "name": "Xã Lộc Hà",
+      "aliases": [
+        "lộc hà"
+      ]
+    },
+    {
+      "name": "Xã Nghi Xuân",
+      "aliases": [
+        "nghi xuân"
+      ]
+    },
+    {
+      "name": "Xã Thạch Hà",
+      "aliases": [
+        "thạch hà"
+      ]
+    },
+    {
+      "name": "Xã Vũ Quang",
+      "aliases": [
+        "vũ quang"
+      ]
+    }
+  ],
+  "Tỉnh Hưng Yên": [
+    {
+      "name": "Xã Ân Thi",
+      "aliases": [
+        "ân thi"
+      ]
+    },
+    {
+      "name": "Xã Đông Hưng",
+      "aliases": [
+        "đông hưng"
+      ]
+    },
+    {
+      "name": "Xã Hưng Hà",
+      "aliases": [
+        "hưng hà"
+      ]
+    },
+    {
+      "name": "Phường Hưng Yên",
+      "aliases": [
+        "hưng yên",
+        "hung yen",
+        "lê lợi",
+        "minh khai",
+        "hiến nam"
+      ]
+    },
+    {
+      "name": "Xã Khoái Châu",
+      "aliases": [
+        "khoái châu"
+      ]
+    },
+    {
+      "name": "Xã Kiến Xương",
+      "aliases": [
+        "kiến xương"
+      ]
+    },
+    {
+      "name": "Xã Kim Động",
+      "aliases": [
+        "kim động"
+      ]
+    },
+    {
+      "name": "Phường Mỹ Hào",
+      "aliases": [
+        "mỹ hào",
+        "my hao",
+        "bần yên nhân"
+      ]
+    },
+    {
+      "name": "Xã Phù Cừ",
+      "aliases": [
+        "phù cừ"
+      ]
+    },
+    {
+      "name": "Xã Quỳnh Phụ",
+      "aliases": [
+        "quỳnh phụ"
+      ]
+    },
+    {
+      "name": "Phường Thái Bình",
+      "aliases": [
+        "thái bình",
+        "thai binh",
+        "bồ xuyên",
+        "kỳ bá",
+        "đề thám"
+      ]
+    },
+    {
+      "name": "Xã Thái Thụy",
+      "aliases": [
+        "thái thụy"
+      ]
+    },
+    {
+      "name": "Xã Tiền Hải",
+      "aliases": [
+        "tiền hải"
+      ]
+    },
+    {
+      "name": "Xã Tiên Lữ",
+      "aliases": [
+        "tiên lữ"
+      ]
+    },
+    {
+      "name": "Xã Văn Giang",
+      "aliases": [
+        "văn giang",
+        "ecopark"
+      ]
+    },
+    {
+      "name": "Xã Văn Lâm",
+      "aliases": [
+        "văn lâm"
+      ]
+    },
+    {
+      "name": "Xã Vũ Thư",
+      "aliases": [
+        "vũ thư"
+      ]
+    },
+    {
+      "name": "Xã Yên Mỹ",
+      "aliases": [
+        "yên mỹ"
+      ]
+    }
+  ],
+  "Tỉnh Khánh Hòa": [
+    {
+      "name": "Xã Bác Ái",
+      "aliases": [
+        "bác ái"
+      ]
+    },
+    {
+      "name": "Xã Cam Lâm",
+      "aliases": [
+        "cam lâm"
+      ]
+    },
+    {
+      "name": "Phường Cam Ranh",
+      "aliases": [
+        "cam ranh",
+        "cam nghĩa",
+        "ba ngòi"
+      ]
+    },
+    {
+      "name": "Xã Diên Khánh",
+      "aliases": [
+        "diên khánh"
+      ]
+    },
+    {
+      "name": "Xã Khánh Sơn",
+      "aliases": [
+        "khánh sơn"
+      ]
+    },
+    {
+      "name": "Xã Khánh Vĩnh",
+      "aliases": [
+        "khánh vĩnh"
+      ]
+    },
+    {
+      "name": "Phường Nha Trang",
+      "aliases": [
+        "nha trang",
+        "lộc thọ",
+        "phước tiến",
+        "vĩnh nguyên",
+        "vĩnh hải"
+      ]
+    },
+    {
+      "name": "Xã Ninh Hải",
+      "aliases": [
+        "ninh hải"
+      ]
+    },
+    {
+      "name": "Phường Ninh Hòa",
+      "aliases": [
+        "ninh hòa",
+        "ninh hoa"
+      ]
+    },
+    {
+      "name": "Xã Ninh Phước",
+      "aliases": [
+        "ninh phước"
+      ]
+    },
+    {
+      "name": "Xã Ninh Sơn",
+      "aliases": [
+        "ninh sơn"
+      ]
+    },
+    {
+      "name": "Phường Phan Rang - Tháp Chàm",
+      "aliases": [
+        "phan rang",
+        "tháp chàm",
+        "phan rang thap cham"
+      ]
+    },
+    {
+      "name": "Xã Thuận Bắc",
+      "aliases": [
+        "thuận bắc"
+      ]
+    },
+    {
+      "name": "Xã Thuận Nam",
+      "aliases": [
+        "thuận nam"
+      ]
+    },
+    {
+      "name": "Đặc khu Trường Sa",
+      "aliases": [
+        "trường sa",
+        "truong sa"
+      ]
+    },
+    {
+      "name": "Xã Vạn Ninh",
+      "aliases": [
+        "vạn ninh"
+      ]
+    }
+  ],
+  "Tỉnh Lai Châu": [
+    {
+      "name": "Phường Lai Châu",
+      "aliases": [
+        "lai châu",
+        "lai chau",
+        "quyết thắng",
+        "tân phong",
+        "đoàn kết"
+      ]
+    },
+    {
+      "name": "Xã Mường Tè",
+      "aliases": [
+        "mường tè"
+      ]
+    },
+    {
+      "name": "Xã Nậm Nhùn",
+      "aliases": [
+        "nậm nhùn"
+      ]
+    },
+    {
+      "name": "Xã Phong Thổ",
+      "aliases": [
+        "phong thổ"
+      ]
+    },
+    {
+      "name": "Xã Sìn Hồ",
+      "aliases": [
+        "sìn hồ"
+      ]
+    },
+    {
+      "name": "Xã Tam Đường",
+      "aliases": [
+        "tam đường"
+      ]
+    },
+    {
+      "name": "Xã Tân Uyên",
+      "aliases": [
+        "tân uyên"
+      ]
+    },
+    {
+      "name": "Xã Than Uyên",
+      "aliases": [
+        "than uyên"
+      ]
+    }
+  ],
+  "Tỉnh Lâm Đồng": [
+    {
+      "name": "Xã Bảo Lâm",
+      "aliases": [
+        "bảo lâm"
+      ]
+    },
+    {
+      "name": "Phường Bảo Lộc",
+      "aliases": [
+        "bảo lộc",
+        "bao loc",
+        "b’lao",
+        "lộc phát"
+      ]
+    },
+    {
+      "name": "Xã Bắc Bình",
+      "aliases": [
+        "bắc bình"
+      ]
+    },
+    {
+      "name": "Xã Cát Tiên",
+      "aliases": [
+        "cát tiên"
+      ]
+    },
+    {
+      "name": "Xã Cư Jút",
+      "aliases": [
+        "cư jút"
+      ]
+    },
+    {
+      "name": "Xã Di Linh",
+      "aliases": [
+        "di linh"
+      ]
+    },
+    {
+      "name": "Xã Đạ Huoai",
+      "aliases": [
+        "đạ huoai"
+      ]
+    },
+    {
+      "name": "Phường Đà Lạt",
+      "aliases": [
+        "đà lạt",
+        "da lat",
+        "xuân hương",
+        "phường 1",
+        "phường 2"
+      ]
+    },
+    {
+      "name": "Xã Đạ Tẻh",
+      "aliases": [
+        "đạ tẻh"
+      ]
+    },
+    {
+      "name": "Xã Đăk Mil",
+      "aliases": [
+        "đăk mil"
+      ]
+    },
+    {
+      "name": "Xã Đăk R’Lấp",
+      "aliases": [
+        "đăk rlấp"
+      ]
+    },
+    {
+      "name": "Xã Đăk Song",
+      "aliases": [
+        "đăk song"
+      ]
+    },
+    {
+      "name": "Xã Đơn Dương",
+      "aliases": [
+        "đơn dương"
+      ]
+    },
+    {
+      "name": "Xã Đức Linh",
+      "aliases": [
+        "đức linh"
+      ]
+    },
+    {
+      "name": "Xã Đức Trọng",
+      "aliases": [
+        "đức trọng",
+        "liên nghĩa"
+      ]
+    },
+    {
+      "name": "Phường Gia Nghĩa",
+      "aliases": [
+        "gia nghĩa",
+        "gia nghia",
+        "nghĩa đức",
+        "nghĩa thành"
+      ]
+    },
+    {
+      "name": "Xã Hàm Tân",
+      "aliases": [
+        "hàm tân"
+      ]
+    },
+    {
+      "name": "Xã Hàm Thuận Bắc",
+      "aliases": [
+        "hàm thuận bắc"
+      ]
+    },
+    {
+      "name": "Xã Hàm Thuận Nam",
+      "aliases": [
+        "hàm thuận nam"
+      ]
+    },
+    {
+      "name": "Xã Krông Nô",
+      "aliases": [
+        "krông nô"
+      ]
+    },
+    {
+      "name": "Phường La Gi",
+      "aliases": [
+        "la gi",
+        "phước hội",
+        "tân an"
+      ]
+    },
+    {
+      "name": "Xã Lạc Dương",
+      "aliases": [
+        "lạc dương"
+      ]
+    },
+    {
+      "name": "Xã Lâm Hà",
+      "aliases": [
+        "lâm hà"
+      ]
+    },
+    {
+      "name": "Phường Phan Thiết",
+      "aliases": [
+        "phan thiết",
+        "phan thiet",
+        "mũi né",
+        "phú thủy",
+        "đức thắng"
+      ]
+    },
+    {
+      "name": "Xã Phú Quý",
+      "aliases": [
+        "phú quý"
+      ]
+    },
+    {
+      "name": "Xã Tánh Linh",
+      "aliases": [
+        "tánh linh"
+      ]
+    },
+    {
+      "name": "Xã Tuy Phong",
+      "aliases": [
+        "tuy phong"
+      ]
+    }
+  ],
+  "Tỉnh Lạng Sơn": [
+    {
+      "name": "Xã Bắc Sơn",
+      "aliases": [
+        "bắc sơn"
+      ]
+    },
+    {
+      "name": "Xã Bình Gia",
+      "aliases": [
+        "bình gia"
+      ]
+    },
+    {
+      "name": "Xã Cao Lộc",
+      "aliases": [
+        "cao lộc",
+        "đồng đăng"
+      ]
+    },
+    {
+      "name": "Xã Chi Lăng",
+      "aliases": [
+        "chi lăng"
+      ]
+    },
+    {
+      "name": "Xã Đình Lập",
+      "aliases": [
+        "đình lập"
+      ]
+    },
+    {
+      "name": "Xã Hữu Lũng",
+      "aliases": [
+        "hữu lũng"
+      ]
+    },
+    {
+      "name": "Phường Lạng Sơn",
+      "aliases": [
+        "lạng sơn",
+        "lang son",
+        "hoàng văn thụ",
+        "tam thanh",
+        "vĩnh trại",
+        "chi lăng"
+      ]
+    },
+    {
+      "name": "Xã Lộc Bình",
+      "aliases": [
+        "lộc bình"
+      ]
+    },
+    {
+      "name": "Xã Tràng Định",
+      "aliases": [
+        "tràng định"
+      ]
+    },
+    {
+      "name": "Xã Văn Lãng",
+      "aliases": [
+        "văn lãng"
+      ]
+    },
+    {
+      "name": "Xã Văn Quan",
+      "aliases": [
+        "văn quan"
+      ]
+    }
+  ],
+  "Tỉnh Lào Cai": [
+    {
+      "name": "Xã Bảo Thắng",
+      "aliases": [
+        "bảo thắng"
+      ]
+    },
+    {
+      "name": "Xã Bảo Yên",
+      "aliases": [
+        "bảo yên"
+      ]
+    },
+    {
+      "name": "Xã Bát Xát",
+      "aliases": [
+        "bát xát"
+      ]
+    },
+    {
+      "name": "Xã Bắc Hà",
+      "aliases": [
+        "bắc hà"
+      ]
+    },
+    {
+      "name": "Phường Lào Cai",
+      "aliases": [
+        "lào cai",
+        "lao cai",
+        "kim tân",
+        "bắc cường",
+        "cốc lếu",
+        "duyên hải"
+      ]
+    },
+    {
+      "name": "Xã Lục Yên",
+      "aliases": [
+        "lục yên"
+      ]
+    },
+    {
+      "name": "Xã Mù Cang Chải",
+      "aliases": [
+        "mù cang chải"
+      ]
+    },
+    {
+      "name": "Xã Mường Khương",
+      "aliases": [
+        "mường khương"
+      ]
+    },
+    {
+      "name": "Phường Nghĩa Lộ",
+      "aliases": [
+        "nghĩa lộ",
+        "nghia lo"
+      ]
+    },
+    {
+      "name": "Phường Sa Pa",
+      "aliases": [
+        "sa pa",
+        "sapa",
+        "hàm rồng",
+        "cầu mây",
+        "phan si păng"
+      ]
+    },
+    {
+      "name": "Xã Si Ma Cai",
+      "aliases": [
+        "si ma cai"
+      ]
+    },
+    {
+      "name": "Xã Trạm Tấu",
+      "aliases": [
+        "trạm tấu"
+      ]
+    },
+    {
+      "name": "Xã Trấn Yên",
+      "aliases": [
+        "trấn yên"
+      ]
+    },
+    {
+      "name": "Xã Văn Bàn",
+      "aliases": [
+        "văn bàn"
+      ]
+    },
+    {
+      "name": "Xã Văn Yên",
+      "aliases": [
+        "văn yên"
+      ]
+    },
+    {
+      "name": "Phường Yên Bái",
+      "aliases": [
+        "yên bái",
+        "yen bai",
+        "đồng tâm",
+        "nguyễn thái học",
+        "hồng hà"
+      ]
+    },
+    {
+      "name": "Xã Yên Bình",
+      "aliases": [
+        "yên bình"
+      ]
+    }
+  ],
+  "Tỉnh Nghệ An": [
+    {
+      "name": "Xã Anh Sơn",
+      "aliases": [
+        "anh sơn"
+      ]
+    },
+    {
+      "name": "Xã Con Cuông",
+      "aliases": [
+        "con cuông"
+      ]
+    },
+    {
+      "name": "Phường Cửa Lò",
+      "aliases": [
+        "cửa lò",
+        "cua lo",
+        "nghi hương",
+        "nghi thu"
+      ]
+    },
+    {
+      "name": "Xã Diễn Châu",
+      "aliases": [
+        "diễn châu"
+      ]
+    },
+    {
+      "name": "Xã Đô Lương",
+      "aliases": [
+        "đô lương"
+      ]
+    },
+    {
+      "name": "Phường Hoàng Mai",
+      "aliases": [
+        "hoàng mai",
+        "hoang mai"
+      ]
+    },
+    {
+      "name": "Xã Hưng Nguyên",
+      "aliases": [
+        "hưng nguyên"
+      ]
+    },
+    {
+      "name": "Xã Kỳ Sơn",
+      "aliases": [
+        "kỳ sơn"
+      ]
+    },
+    {
+      "name": "Xã Nam Đàn",
+      "aliases": [
+        "nam đàn"
+      ]
+    },
+    {
+      "name": "Xã Nghi Lộc",
+      "aliases": [
+        "nghi lộc"
+      ]
+    },
+    {
+      "name": "Xã Nghĩa Đàn",
+      "aliases": [
+        "nghĩa đàn"
+      ]
+    },
+    {
+      "name": "Xã Quế Phong",
+      "aliases": [
+        "quế phong"
+      ]
+    },
+    {
+      "name": "Xã Quỳ Châu",
+      "aliases": [
+        "quỳ châu"
+      ]
+    },
+    {
+      "name": "Xã Quỳ Hợp",
+      "aliases": [
+        "quỳ hợp"
+      ]
+    },
+    {
+      "name": "Xã Quỳnh Lưu",
+      "aliases": [
+        "quỳnh lưu"
+      ]
+    },
+    {
+      "name": "Xã Tân Kỳ",
+      "aliases": [
+        "tân kỳ"
+      ]
+    },
+    {
+      "name": "Phường Thái Hòa",
+      "aliases": [
+        "thái hòa",
+        "thai hoa"
+      ]
+    },
+    {
+      "name": "Xã Thanh Chương",
+      "aliases": [
+        "thanh chương"
+      ]
+    },
+    {
+      "name": "Xã Tương Dương",
+      "aliases": [
+        "tương dương"
+      ]
+    },
+    {
+      "name": "Phường Vinh",
+      "aliases": [
+        "vinh",
+        "quang trung",
+        "lê lợi",
+        "trường thi",
+        "hưng dũng",
+        "bến thủy",
+        "hà huy tập"
+      ]
+    },
+    {
+      "name": "Xã Yên Thành",
+      "aliases": [
+        "yên thành"
+      ]
+    }
+  ],
+  "Tỉnh Ninh Bình": [
+    {
+      "name": "Xã Bình Lục",
+      "aliases": [
+        "bình lục"
+      ]
+    },
+    {
+      "name": "Phường Duy Tiên",
+      "aliases": [
+        "duy tiên",
+        "duy tien"
+      ]
+    },
+    {
+      "name": "Xã Gia Viễn",
+      "aliases": [
+        "gia viễn"
+      ]
+    },
+    {
+      "name": "Xã Giao Thủy",
+      "aliases": [
+        "giao thủy"
+      ]
+    },
+    {
+      "name": "Xã Hải Hậu",
+      "aliases": [
+        "hải hậu"
+      ]
+    },
+    {
+      "name": "Xã Hoa Lư",
+      "aliases": [
+        "hoa lư"
+      ]
+    },
+    {
+      "name": "Xã Kim Bảng",
+      "aliases": [
+        "kim bảng"
+      ]
+    },
+    {
+      "name": "Xã Kim Sơn",
+      "aliases": [
+        "kim sơn"
+      ]
+    },
+    {
+      "name": "Xã Lý Nhân",
+      "aliases": [
+        "lý nhân"
+      ]
+    },
+    {
+      "name": "Xã Mỹ Lộc",
+      "aliases": [
+        "mỹ lộc"
+      ]
+    },
+    {
+      "name": "Phường Nam Định",
+      "aliases": [
+        "nam định",
+        "nam dinh",
+        "vị hoàng",
+        "quang trung",
+        "trần hưng đạo"
+      ]
+    },
+    {
+      "name": "Xã Nam Trực",
+      "aliases": [
+        "nam trực"
+      ]
+    },
+    {
+      "name": "Xã Nghĩa Hưng",
+      "aliases": [
+        "nghĩa hưng"
+      ]
+    },
+    {
+      "name": "Xã Nho Quan",
+      "aliases": [
+        "nho quan"
+      ]
+    },
+    {
+      "name": "Phường Ninh Bình",
+      "aliases": [
+        "ninh bình",
+        "ninh binh",
+        "vân giang",
+        "tân thành",
+        "thanh bình"
+      ]
+    },
+    {
+      "name": "Phường Phủ Lý",
+      "aliases": [
+        "phủ lý",
+        "phu ly",
+        "minh khai",
+        "lê hồng phong",
+        "quang trung"
+      ]
+    },
+    {
+      "name": "Phường Tam Điệp",
+      "aliases": [
+        "tam điệp",
+        "tam diep"
+      ]
+    },
+    {
+      "name": "Xã Thanh Liêm",
+      "aliases": [
+        "thanh liêm"
+      ]
+    },
+    {
+      "name": "Xã Trực Ninh",
+      "aliases": [
+        "trực ninh"
+      ]
+    },
+    {
+      "name": "Xã Vụ Bản",
+      "aliases": [
+        "vụ bản"
+      ]
+    },
+    {
+      "name": "Xã Xuân Trường",
+      "aliases": [
+        "xuân trường"
+      ]
+    },
+    {
+      "name": "Xã Ý Yên",
+      "aliases": [
+        "ý yên"
+      ]
+    },
+    {
+      "name": "Xã Yên Khánh",
+      "aliases": [
+        "yên khánh"
+      ]
+    },
+    {
+      "name": "Xã Yên Mô",
+      "aliases": [
+        "yên mô"
+      ]
+    }
+  ],
+  "Tỉnh Phú Thọ": [
+    {
+      "name": "Xã Bình Xuyên",
+      "aliases": [
+        "bình xuyên"
+      ]
+    },
+    {
+      "name": "Xã Cao Phong",
+      "aliases": [
+        "cao phong"
+      ]
+    },
+    {
+      "name": "Xã Cẩm Khê",
+      "aliases": [
+        "cẩm khê"
+      ]
+    },
+    {
+      "name": "Xã Đà Bắc",
+      "aliases": [
+        "đà bắc"
+      ]
+    },
+    {
+      "name": "Xã Đoan Hùng",
+      "aliases": [
+        "đoan hùng"
+      ]
+    },
+    {
+      "name": "Xã Hạ Hòa",
+      "aliases": [
+        "hạ hòa"
+      ]
+    },
+    {
+      "name": "Phường Hòa Bình",
+      "aliases": [
+        "hòa bình",
+        "hoa binh",
+        "phương lâm",
+        "đồng tiến",
+        "tân thịnh"
+      ]
+    },
+    {
+      "name": "Xã Kim Bôi",
+      "aliases": [
+        "kim bôi"
+      ]
+    },
+    {
+      "name": "Xã Lạc Sơn",
+      "aliases": [
+        "lạc sơn"
+      ]
+    },
+    {
+      "name": "Xã Lạc Thủy",
+      "aliases": [
+        "lạc thủy"
+      ]
+    },
+    {
+      "name": "Xã Lâm Thao",
+      "aliases": [
+        "lâm thao"
+      ]
+    },
+    {
+      "name": "Xã Lập Thạch",
+      "aliases": [
+        "lập thạch"
+      ]
+    },
+    {
+      "name": "Xã Lương Sơn",
+      "aliases": [
+        "lương sơn"
+      ]
+    },
+    {
+      "name": "Xã Mai Châu",
+      "aliases": [
+        "mai châu"
+      ]
+    },
+    {
+      "name": "Xã Phù Ninh",
+      "aliases": [
+        "phù ninh"
+      ]
+    },
+    {
+      "name": "Phường Phú Thọ",
+      "aliases": [
+        "thị xã phú thọ",
+        "hùng vương",
+        "âu cơ"
+      ]
+    },
+    {
+      "name": "Phường Phúc Yên",
+      "aliases": [
+        "phúc yên",
+        "phuc yen",
+        "hùng vương",
+        "xuân hòa"
+      ]
+    },
+    {
+      "name": "Xã Sông Lô",
+      "aliases": [
+        "sông lô"
+      ]
+    },
+    {
+      "name": "Xã Tam Dương",
+      "aliases": [
+        "tam dương"
+      ]
+    },
+    {
+      "name": "Xã Tam Đảo",
+      "aliases": [
+        "tam đảo"
+      ]
+    },
+    {
+      "name": "Xã Tam Nông",
+      "aliases": [
+        "tam nông"
+      ]
+    },
+    {
+      "name": "Xã Tân Lạc",
+      "aliases": [
+        "tân lạc"
+      ]
+    },
+    {
+      "name": "Xã Tân Sơn",
+      "aliases": [
+        "tân sơn"
+      ]
+    },
+    {
+      "name": "Xã Thanh Ba",
+      "aliases": [
+        "thanh ba"
+      ]
+    },
+    {
+      "name": "Xã Thanh Sơn",
+      "aliases": [
+        "thanh sơn"
+      ]
+    },
+    {
+      "name": "Xã Thanh Thủy",
+      "aliases": [
+        "thanh thủy"
+      ]
+    },
+    {
+      "name": "Phường Việt Trì",
+      "aliases": [
+        "việt trì",
+        "viet tri",
+        "gia cẩm",
+        "tiên cát",
+        "thanh miếu",
+        "dữu lâu"
+      ]
+    },
+    {
+      "name": "Xã Vĩnh Tường",
+      "aliases": [
+        "vĩnh tường"
+      ]
+    },
+    {
+      "name": "Phường Vĩnh Yên",
+      "aliases": [
+        "vĩnh yên",
+        "vinh yen",
+        "ngô quyền",
+        "liên bảo",
+        "đống đa"
+      ]
+    },
+    {
+      "name": "Xã Yên Lạc",
+      "aliases": [
+        "yên lạc"
+      ]
+    },
+    {
+      "name": "Xã Yên Lập",
+      "aliases": [
+        "yên lập"
+      ]
+    },
+    {
+      "name": "Xã Yên Thủy",
+      "aliases": [
+        "yên thủy"
+      ]
+    }
+  ],
+  "Tỉnh Quảng Ngãi": [
+    {
+      "name": "Xã Ba Tơ",
+      "aliases": [
+        "ba tơ"
+      ]
+    },
+    {
+      "name": "Xã Bình Sơn",
+      "aliases": [
+        "bình sơn",
+        "dung quất"
+      ]
+    },
+    {
+      "name": "Xã Đăk Glei",
+      "aliases": [
+        "đăk glei"
+      ]
+    },
+    {
+      "name": "Xã Đăk Hà",
+      "aliases": [
+        "đăk hà"
+      ]
+    },
+    {
+      "name": "Xã Đăk Tô",
+      "aliases": [
+        "đăk tô"
+      ]
+    },
+    {
+      "name": "Phường Đức Phổ",
+      "aliases": [
+        "đức phổ",
+        "duc pho",
+        "nguyễn nghiêm",
+        "phổ thạnh"
+      ]
+    },
+    {
+      "name": "Xã Ia H’Drai",
+      "aliases": [
+        "ia hdrai"
+      ]
+    },
+    {
+      "name": "Xã Kon Plông",
+      "aliases": [
+        "kon plông",
+        "măng đen"
+      ]
+    },
+    {
+      "name": "Xã Kon Rẫy",
+      "aliases": [
+        "kon rẫy"
+      ]
+    },
+    {
+      "name": "Phường Kon Tum",
+      "aliases": [
+        "kon tum",
+        "quang trung",
+        "thắng lợi",
+        "trần hưng đạo"
+      ]
+    },
+    {
+      "name": "Đặc khu Lý Sơn",
+      "aliases": [
+        "lý sơn",
+        "ly son"
+      ]
+    },
+    {
+      "name": "Xã Minh Long",
+      "aliases": [
+        "minh long"
+      ]
+    },
+    {
+      "name": "Xã Mộ Đức",
+      "aliases": [
+        "mộ đức"
+      ]
+    },
+    {
+      "name": "Xã Nghĩa Hành",
+      "aliases": [
+        "nghĩa hành"
+      ]
+    },
+    {
+      "name": "Xã Ngọc Hồi",
+      "aliases": [
+        "ngọc hồi"
+      ]
+    },
+    {
+      "name": "Phường Quảng Ngãi",
+      "aliases": [
+        "quảng ngãi",
+        "quang ngai",
+        "lê hồng phong",
+        "trần hưng đạo",
+        "nghĩa chánh"
+      ]
+    },
+    {
+      "name": "Xã Sa Thầy",
+      "aliases": [
+        "sa thầy"
+      ]
+    },
+    {
+      "name": "Xã Sơn Hà",
+      "aliases": [
+        "sơn hà"
+      ]
+    },
+    {
+      "name": "Xã Sơn Tây",
+      "aliases": [
+        "sơn tây"
+      ]
+    },
+    {
+      "name": "Xã Sơn Tịnh",
+      "aliases": [
+        "sơn tịnh"
+      ]
+    },
+    {
+      "name": "Xã Trà Bồng",
+      "aliases": [
+        "trà bồng"
+      ]
+    },
+    {
+      "name": "Xã Tu Mơ Rông",
+      "aliases": [
+        "tu mơ rông"
+      ]
+    },
+    {
+      "name": "Xã Tư Nghĩa",
+      "aliases": [
+        "tư nghĩa"
+      ]
+    }
+  ],
+  "Tỉnh Quảng Ninh": [
+    {
+      "name": "Xã Ba Chẽ",
+      "aliases": [
+        "ba chẽ"
+      ]
+    },
+    {
+      "name": "Xã Bình Liêu",
+      "aliases": [
+        "bình liêu"
+      ]
+    },
+    {
+      "name": "Phường Cẩm Phả",
+      "aliases": [
+        "cẩm phả",
+        "cam pha",
+        "cửa ông",
+        "quang hanh"
+      ]
+    },
+    {
+      "name": "Xã Cô Tô",
+      "aliases": [
+        "cô tô"
+      ]
+    },
+    {
+      "name": "Xã Đầm Hà",
+      "aliases": [
+        "đầm hà"
+      ]
+    },
+    {
+      "name": "Phường Đông Triều",
+      "aliases": [
+        "đông triều",
+        "dong trieu",
+        "mạo khê"
+      ]
+    },
+    {
+      "name": "Phường Hạ Long",
+      "aliases": [
+        "hạ long",
+        "ha long",
+        "bãi cháy",
+        "hồng gai",
+        "hòn gai",
+        "bạch đằng",
+        "hà khẩu"
+      ]
+    },
+    {
+      "name": "Xã Hải Hà",
+      "aliases": [
+        "hải hà"
+      ]
+    },
+    {
+      "name": "Phường Móng Cái",
+      "aliases": [
+        "móng cái",
+        "mong cai",
+        "trần phú",
+        "ka long",
+        "trà cổ"
+      ]
+    },
+    {
+      "name": "Phường Quảng Yên",
+      "aliases": [
+        "quảng yên",
+        "quang yen"
+      ]
+    },
+    {
+      "name": "Xã Tiên Yên",
+      "aliases": [
+        "tiên yên"
+      ]
+    },
+    {
+      "name": "Phường Uông Bí",
+      "aliases": [
+        "uông bí",
+        "uong bi",
+        "quang trung",
+        "yên thanh"
+      ]
+    },
+    {
+      "name": "Xã Vân Đồn",
+      "aliases": [
+        "vân đồn",
+        "van don"
+      ]
+    }
+  ],
+  "Tỉnh Quảng Trị": [
+    {
+      "name": "Phường Ba Đồn",
+      "aliases": [
+        "ba đồn",
+        "ba don"
+      ]
+    },
+    {
+      "name": "Xã Bố Trạch",
+      "aliases": [
+        "bố trạch",
+        "phong nha"
+      ]
+    },
+    {
+      "name": "Xã Cam Lộ",
+      "aliases": [
+        "cam lộ"
+      ]
+    },
+    {
+      "name": "Xã Cồn Cỏ",
+      "aliases": [
+        "cồn cỏ"
+      ]
+    },
+    {
+      "name": "Xã Đakrông",
+      "aliases": [
+        "đakrông"
+      ]
+    },
+    {
+      "name": "Phường Đông Hà",
+      "aliases": [
+        "đông hà",
+        "dong ha",
+        "phường 1",
+        "phường 2",
+        "phường 5"
+      ]
+    },
+    {
+      "name": "Phường Đồng Hới",
+      "aliases": [
+        "đồng hới",
+        "dong hoi",
+        "đồng mỹ",
+        "hải thành",
+        "bắc lý"
+      ]
+    },
+    {
+      "name": "Xã Gio Linh",
+      "aliases": [
+        "gio linh"
+      ]
+    },
+    {
+      "name": "Xã Hải Lăng",
+      "aliases": [
+        "hải lăng"
+      ]
+    },
+    {
+      "name": "Xã Hướng Hóa",
+      "aliases": [
+        "hướng hóa",
+        "khe sanh",
+        "lao bảo"
+      ]
+    },
+    {
+      "name": "Xã Lệ Thủy",
+      "aliases": [
+        "lệ thủy"
+      ]
+    },
+    {
+      "name": "Xã Minh Hóa",
+      "aliases": [
+        "minh hóa"
+      ]
+    },
+    {
+      "name": "Xã Quảng Ninh",
+      "aliases": [
+        "quảng ninh"
+      ]
+    },
+    {
+      "name": "Xã Quảng Trạch",
+      "aliases": [
+        "quảng trạch"
+      ]
+    },
+    {
+      "name": "Phường Quảng Trị",
+      "aliases": [
+        "thị xã quảng trị",
+        "quang tri",
+        "an đôn"
+      ]
+    },
+    {
+      "name": "Xã Triệu Phong",
+      "aliases": [
+        "triệu phong"
+      ]
+    },
+    {
+      "name": "Xã Tuyên Hóa",
+      "aliases": [
+        "tuyên hóa"
+      ]
+    },
+    {
+      "name": "Xã Vĩnh Linh",
+      "aliases": [
+        "vĩnh linh"
+      ]
+    }
+  ],
+  "Tỉnh Sơn La": [
+    {
+      "name": "Xã Bắc Yên",
+      "aliases": [
+        "bắc yên",
+        "tà xùa"
+      ]
+    },
+    {
+      "name": "Xã Mai Sơn",
+      "aliases": [
+        "mai sơn"
+      ]
+    },
+    {
+      "name": "Xã Mộc Châu",
+      "aliases": [
+        "mộc châu",
+        "moc chau"
+      ]
+    },
+    {
+      "name": "Xã Mường La",
+      "aliases": [
+        "mường la"
+      ]
+    },
+    {
+      "name": "Xã Phù Yên",
+      "aliases": [
+        "phù yên"
+      ]
+    },
+    {
+      "name": "Xã Quỳnh Nhai",
+      "aliases": [
+        "quỳnh nhai"
+      ]
+    },
+    {
+      "name": "Xã Sông Mã",
+      "aliases": [
+        "sông mã"
+      ]
+    },
+    {
+      "name": "Xã Sốp Cộp",
+      "aliases": [
+        "sốp cộp"
+      ]
+    },
+    {
+      "name": "Phường Sơn La",
+      "aliases": [
+        "sơn la",
+        "son la",
+        "chiềng cơi",
+        "chiềng lề",
+        "tô hiệu",
+        "quyết tâm"
+      ]
+    },
+    {
+      "name": "Xã Thuận Châu",
+      "aliases": [
+        "thuận châu"
+      ]
+    },
+    {
+      "name": "Xã Vân Hồ",
+      "aliases": [
+        "vân hồ"
+      ]
+    },
+    {
+      "name": "Xã Yên Châu",
+      "aliases": [
+        "yên châu"
+      ]
+    }
+  ],
+  "Tỉnh Tây Ninh": [
+    {
+      "name": "Xã Bến Cầu",
+      "aliases": [
+        "bến cầu"
+      ]
+    },
+    {
+      "name": "Xã Bến Lức",
+      "aliases": [
+        "bến lức"
+      ]
+    },
+    {
+      "name": "Xã Cần Đước",
+      "aliases": [
+        "cần đước"
+      ]
+    },
+    {
+      "name": "Xã Cần Giuộc",
+      "aliases": [
+        "cần giuộc"
+      ]
+    },
+    {
+      "name": "Xã Châu Thành",
+      "aliases": [
+        "châu thành"
+      ]
+    },
+    {
+      "name": "Xã Dương Minh Châu",
+      "aliases": [
+        "dương minh châu"
+      ]
+    },
+    {
+      "name": "Xã Đức Hòa",
+      "aliases": [
+        "đức hòa",
+        "hậu nghĩa"
+      ]
+    },
+    {
+      "name": "Xã Gò Dầu",
+      "aliases": [
+        "gò dầu"
+      ]
+    },
+    {
+      "name": "Phường Hòa Thành",
+      "aliases": [
+        "hòa thành",
+        "hoa thanh",
+        "long hoa"
+      ]
+    },
+    {
+      "name": "Phường Kiến Tường",
+      "aliases": [
+        "kiến tường",
+        "kien tuong"
+      ]
+    },
+    {
+      "name": "Xã Mộc Hóa",
+      "aliases": [
+        "mộc hóa"
+      ]
+    },
+    {
+      "name": "Phường Tân An",
+      "aliases": [
+        "tân an",
+        "tan an",
+        "phường 1",
+        "phường 2"
+      ]
+    },
+    {
+      "name": "Xã Tân Biên",
+      "aliases": [
+        "tân biên"
+      ]
+    },
+    {
+      "name": "Xã Tân Châu",
+      "aliases": [
+        "tân châu"
+      ]
+    },
+    {
+      "name": "Xã Tân Hưng",
+      "aliases": [
+        "tân hưng"
+      ]
+    },
+    {
+      "name": "Xã Tân Thạnh",
+      "aliases": [
+        "tân thạnh"
+      ]
+    },
+    {
+      "name": "Xã Tân Trụ",
+      "aliases": [
+        "tân trụ"
+      ]
+    },
+    {
+      "name": "Phường Tây Ninh",
+      "aliases": [
+        "tây ninh",
+        "tay ninh",
+        "phường 1",
+        "phường 2",
+        "phường 3",
+        "hiệp ninh"
+      ]
+    },
+    {
+      "name": "Xã Thạnh Hóa",
+      "aliases": [
+        "thạnh hóa"
+      ]
+    },
+    {
+      "name": "Xã Thủ Thừa",
+      "aliases": [
+        "thủ thừa"
+      ]
+    },
+    {
+      "name": "Phường Trảng Bàng",
+      "aliases": [
+        "trảng bàng",
+        "trang bang",
+        "an tịnh"
+      ]
+    },
+    {
+      "name": "Xã Vĩnh Hưng",
+      "aliases": [
+        "vĩnh hưng"
+      ]
+    }
+  ],
+  "Tỉnh Thái Nguyên": [
+    {
+      "name": "Xã Ba Bể",
+      "aliases": [
+        "ba bể"
+      ]
+    },
+    {
+      "name": "Xã Bạch Thông",
+      "aliases": [
+        "bạch thông"
+      ]
+    },
+    {
+      "name": "Phường Bắc Kạn",
+      "aliases": [
+        "bắc kạn",
+        "bac kan",
+        "đức xuân",
+        "sông cầu"
+      ]
+    },
+    {
+      "name": "Xã Chợ Đồn",
+      "aliases": [
+        "chợ đồn"
+      ]
+    },
+    {
+      "name": "Xã Chợ Mới",
+      "aliases": [
+        "chợ mới"
+      ]
+    },
+    {
+      "name": "Xã Đại Từ",
+      "aliases": [
+        "đại từ"
+      ]
+    },
+    {
+      "name": "Xã Định Hóa",
+      "aliases": [
+        "định hóa"
+      ]
+    },
+    {
+      "name": "Xã Đồng Hỷ",
+      "aliases": [
+        "đồng hỷ"
+      ]
+    },
+    {
+      "name": "Xã Na Rì",
+      "aliases": [
+        "na rì"
+      ]
+    },
+    {
+      "name": "Xã Ngân Sơn",
+      "aliases": [
+        "ngân sơn"
+      ]
+    },
+    {
+      "name": "Xã Pác Nặm",
+      "aliases": [
+        "pác nặm"
+      ]
+    },
+    {
+      "name": "Phường Phổ Yên",
+      "aliases": [
+        "phổ yên",
+        "pho yen",
+        "ba hàng"
+      ]
+    },
+    {
+      "name": "Xã Phú Bình",
+      "aliases": [
+        "phú bình"
+      ]
+    },
+    {
+      "name": "Xã Phú Lương",
+      "aliases": [
+        "phú lương"
+      ]
+    },
+    {
+      "name": "Phường Sông Công",
+      "aliases": [
+        "sông công",
+        "song cong"
+      ]
+    },
+    {
+      "name": "Phường Thái Nguyên",
+      "aliases": [
+        "thái nguyên",
+        "thai nguyen",
+        "phương đình",
+        "hoàng văn thụ",
+        "quang trung"
+      ]
+    },
+    {
+      "name": "Xã Võ Nhai",
+      "aliases": [
+        "võ nhai"
+      ]
+    }
+  ],
+  "Tỉnh Thanh Hóa": [
+    {
+      "name": "Xã Bá Thước",
+      "aliases": [
+        "bá thước",
+        "pù luông"
+      ]
+    },
+    {
+      "name": "Phường Bỉm Sơn",
+      "aliases": [
+        "bỉm sơn",
+        "bim son",
+        "ba đình",
+        "ngọc trạo"
+      ]
+    },
+    {
+      "name": "Xã Cẩm Thủy",
+      "aliases": [
+        "cẩm thủy"
+      ]
+    },
+    {
+      "name": "Xã Đông Sơn",
+      "aliases": [
+        "đông sơn"
+      ]
+    },
+    {
+      "name": "Xã Hà Trung",
+      "aliases": [
+        "hà trung"
+      ]
+    },
+    {
+      "name": "Xã Hậu Lộc",
+      "aliases": [
+        "hậu lộc"
+      ]
+    },
+    {
+      "name": "Xã Hoằng Hóa",
+      "aliases": [
+        "hoằng hóa",
+        "hải tiến"
+      ]
+    },
+    {
+      "name": "Xã Lang Chánh",
+      "aliases": [
+        "lang chánh"
+      ]
+    },
+    {
+      "name": "Xã Mường Lát",
+      "aliases": [
+        "mường lát"
+      ]
+    },
+    {
+      "name": "Xã Nga Sơn",
+      "aliases": [
+        "nga sơn"
+      ]
+    },
+    {
+      "name": "Phường Nghi Sơn",
+      "aliases": [
+        "nghi sơn",
+        "nghi son",
+        "tĩnh gia",
+        "hải hòa"
+      ]
+    },
+    {
+      "name": "Xã Ngọc Lặc",
+      "aliases": [
+        "ngọc lặc"
+      ]
+    },
+    {
+      "name": "Xã Như Thanh",
+      "aliases": [
+        "như thanh"
+      ]
+    },
+    {
+      "name": "Xã Như Xuân",
+      "aliases": [
+        "như xuân"
+      ]
+    },
+    {
+      "name": "Xã Nông Cống",
+      "aliases": [
+        "nông cống"
+      ]
+    },
+    {
+      "name": "Xã Quan Hóa",
+      "aliases": [
+        "quan hóa"
+      ]
+    },
+    {
+      "name": "Xã Quan Sơn",
+      "aliases": [
+        "quan sơn"
+      ]
+    },
+    {
+      "name": "Xã Quảng Xương",
+      "aliases": [
+        "quảng xương"
+      ]
+    },
+    {
+      "name": "Phường Sầm Sơn",
+      "aliases": [
+        "sầm sơn",
+        "sam son",
+        "bắc sơn",
+        "trung sơn"
+      ]
+    },
+    {
+      "name": "Xã Thạch Thành",
+      "aliases": [
+        "thạch thành"
+      ]
+    },
+    {
+      "name": "Phường Thanh Hóa",
+      "aliases": [
+        "thanh hóa",
+        "thanh hoa",
+        "ba đình",
+        "lam sơn",
+        "ngọc trạo",
+        "đông hương"
+      ]
+    },
+    {
+      "name": "Xã Thọ Xuân",
+      "aliases": [
+        "thọ xuân",
+        "sao vàng"
+      ]
+    },
+    {
+      "name": "Xã Thường Xuân",
+      "aliases": [
+        "thường xuân"
+      ]
+    },
+    {
+      "name": "Xã Triệu Sơn",
+      "aliases": [
+        "triệu sơn"
+      ]
+    },
+    {
+      "name": "Xã Vĩnh Lộc",
+      "aliases": [
+        "vĩnh lộc"
+      ]
+    },
+    {
+      "name": "Xã Yên Định",
+      "aliases": [
+        "yên định"
+      ]
+    }
+  ],
+  "Tỉnh Tuyên Quang": [
+    {
+      "name": "Xã Bắc Mê",
+      "aliases": [
+        "bắc mê"
+      ]
+    },
+    {
+      "name": "Xã Bắc Quang",
+      "aliases": [
+        "bắc quang"
+      ]
+    },
+    {
+      "name": "Xã Chiêm Hóa",
+      "aliases": [
+        "chiêm hóa"
+      ]
+    },
+    {
+      "name": "Xã Đồng Văn",
+      "aliases": [
+        "đồng văn",
+        "dong van"
+      ]
+    },
+    {
+      "name": "Phường Hà Giang",
+      "aliases": [
+        "hà giang",
+        "ha giang",
+        "trần phú",
+        "minh khai",
+        "nguyễn trãi"
+      ]
+    },
+    {
+      "name": "Xã Hàm Yên",
+      "aliases": [
+        "hàm yên"
+      ]
+    },
+    {
+      "name": "Xã Hoàng Su Phì",
+      "aliases": [
+        "hoàng su phì"
+      ]
+    },
+    {
+      "name": "Xã Lâm Bình",
+      "aliases": [
+        "lâm bình"
+      ]
+    },
+    {
+      "name": "Xã Mèo Vạc",
+      "aliases": [
+        "mèo vạc"
+      ]
+    },
+    {
+      "name": "Xã Na Hang",
+      "aliases": [
+        "na hang"
+      ]
+    },
+    {
+      "name": "Xã Quản Bạ",
+      "aliases": [
+        "quản bạ"
+      ]
+    },
+    {
+      "name": "Xã Quang Bình",
+      "aliases": [
+        "quang bình"
+      ]
+    },
+    {
+      "name": "Xã Sơn Dương",
+      "aliases": [
+        "sơn dương"
+      ]
+    },
+    {
+      "name": "Phường Tuyên Quang",
+      "aliases": [
+        "tuyên quang",
+        "tuyen quang",
+        "tân quang",
+        "phan thiết",
+        "nông tiến"
+      ]
+    },
+    {
+      "name": "Xã Vị Xuyên",
+      "aliases": [
+        "vị xuyên"
+      ]
+    },
+    {
+      "name": "Xã Xín Mần",
+      "aliases": [
+        "xín mần"
+      ]
+    },
+    {
+      "name": "Xã Yên Minh",
+      "aliases": [
+        "yên minh"
+      ]
+    },
+    {
+      "name": "Xã Yên Sơn",
+      "aliases": [
+        "yên sơn"
+      ]
+    }
+  ],
+  "Tỉnh Vĩnh Long": [
+    {
+      "name": "Xã Ba Tri",
+      "aliases": [
+        "ba tri"
+      ]
+    },
+    {
+      "name": "Phường Bến Tre",
+      "aliases": [
+        "bến tre",
+        "ben tre",
+        "phường an hội",
+        "phường phú tân"
+      ]
+    },
+    {
+      "name": "Phường Bình Minh",
+      "aliases": [
+        "bình minh",
+        "binh minh"
+      ]
+    },
+    {
+      "name": "Xã Bình Tân",
+      "aliases": [
+        "bình tân"
+      ]
+    },
+    {
+      "name": "Xã Càng Long",
+      "aliases": [
+        "càng long"
+      ]
+    },
+    {
+      "name": "Xã Cầu Kè",
+      "aliases": [
+        "cầu kè"
+      ]
+    },
+    {
+      "name": "Xã Cầu Ngang",
+      "aliases": [
+        "cầu ngang"
+      ]
+    },
+    {
+      "name": "Xã Châu Thành",
+      "aliases": [
+        "châu thành"
+      ]
+    },
+    {
+      "name": "Xã Chợ Lách",
+      "aliases": [
+        "chợ lách"
+      ]
+    },
+    {
+      "name": "Phường Duyên Hải",
+      "aliases": [
+        "duyên hải",
+        "duyen hai"
+      ]
+    },
+    {
+      "name": "Xã Giồng Trôm",
+      "aliases": [
+        "giồng trôm"
+      ]
+    },
+    {
+      "name": "Xã Long Hồ",
+      "aliases": [
+        "long hồ"
+      ]
+    },
+    {
+      "name": "Xã Mang Thít",
+      "aliases": [
+        "mang thít"
+      ]
+    },
+    {
+      "name": "Xã Mỏ Cày Bắc",
+      "aliases": [
+        "mỏ cày bắc"
+      ]
+    },
+    {
+      "name": "Xã Mỏ Cày Nam",
+      "aliases": [
+        "mỏ cày nam"
+      ]
+    },
+    {
+      "name": "Xã Tam Bình",
+      "aliases": [
+        "tam bình"
+      ]
+    },
+    {
+      "name": "Xã Thạnh Phú",
+      "aliases": [
+        "thạnh phú"
+      ]
+    },
+    {
+      "name": "Xã Tiểu Cần",
+      "aliases": [
+        "tiểu cần"
+      ]
+    },
+    {
+      "name": "Xã Trà Cú",
+      "aliases": [
+        "trà cú"
+      ]
+    },
+    {
+      "name": "Xã Trà Ôn",
+      "aliases": [
+        "trà ôn"
+      ]
+    },
+    {
+      "name": "Phường Trà Vinh",
+      "aliases": [
+        "trà vinh",
+        "tra vinh",
+        "phường 1",
+        "phường 3"
+      ]
+    },
+    {
+      "name": "Phường Vĩnh Long",
+      "aliases": [
+        "vĩnh long",
+        "vinh long",
+        "phường 1",
+        "phường 2",
+        "phường 9"
+      ]
+    },
+    {
+      "name": "Xã Vũng Liêm",
+      "aliases": [
+        "vũng liêm"
+      ]
+    }
+  ]
+}

@@ -22,8 +22,8 @@ export default function ToastNotification() {
       setCurrentToast(toast);
       setIsExiting(false);
 
-      // Tự động tắt nhanh sau 2.2 giây
-      const duration = toast.type === 'error' ? 3200 : 2200;
+      // Tự động tắt sau thời gian quy định
+      const duration = toast.type === 'error' ? 3800 : 3000;
       timerRef.current = setTimeout(() => {
         handleDismiss();
       }, duration);
@@ -40,55 +40,88 @@ export default function ToastNotification() {
 
   if (!currentToast) return null;
 
+  const type = currentToast.type || 'info';
+  const duration = type === 'error' ? 3800 : 3000;
+
+  // Cấu hình icon và màu sắc theo type
+  const typeConfig = {
+    success: { icon: 'fa-circle-check', color: '#22c55e' },
+    warning: { icon: 'fa-triangle-exclamation', color: '#ea580c' },
+    error: { icon: 'fa-circle-xmark', color: '#ef4444' },
+    info: { icon: 'fa-circle-info', color: '#3b82f6' }
+  }[type] || { icon: 'fa-circle-info', color: '#3b82f6' };
+
   return (
     <div className="modern-center-toast-overlay">
       <div
         className={`modern-center-toast ${isExiting ? 'is-exiting' : ''}`}
-        onClick={handleDismiss}
-        onMouseEnter={() => {
-          if (timerRef.current) clearTimeout(timerRef.current);
-        }}
-        onMouseLeave={() => {
-          if (!isExiting) {
-            timerRef.current = setTimeout(handleDismiss, 1000);
-          }
-        }}
-        title="Chạm để đóng nhanh"
         role="alert"
       >
-        {/* Message Text (Hiển thị chính giữa, không có icon rườm rà) */}
+        {/* Icon trạng thái */}
+        <i
+          className={`fa-solid ${typeConfig.icon}`}
+          style={{ color: typeConfig.color, fontSize: '16px', flexShrink: 0 }}
+        ></i>
+
+        {/* Nội dung thông báo */}
         <div style={{
           flex: 1,
-          lineHeight: '1.5',
-          letterSpacing: '0.1px',
+          lineHeight: '1.45',
+          fontSize: '13px',
+          color: 'var(--text-bright)',
+          fontWeight: '600',
           whiteSpace: 'pre-line',
           wordBreak: 'break-word',
-          textAlign: 'center'
+          textAlign: 'left'
         }}>
           {currentToast.message}
         </div>
 
-        {/* Quick Dismiss Button */}
-        <span
+        {/* Nút X tắt thông báo */}
+        <button
+          type="button"
+          onClick={handleDismiss}
           style={{
-            width: '18px',
-            height: '18px',
-            display: 'inline-flex',
+            background: 'var(--bg-main, rgba(0,0,0,0.06))',
+            border: 'none',
+            borderRadius: '50%',
+            width: '24px',
+            height: '24px',
+            display: 'flex',
             alignItems: 'center',
             justifyContent: 'center',
-            fontSize: '12px',
-            opacity: 0.55,
-            marginLeft: '4px',
-            flexShrink: 0,
+            fontSize: '11px',
+            color: 'var(--text-muted)',
             cursor: 'pointer',
-            transition: 'opacity 0.15s ease'
+            flexShrink: 0,
+            transition: 'all 0.15s ease',
+            padding: 0
           }}
-          onMouseEnter={(e) => { e.currentTarget.style.opacity = '1'; }}
-          onMouseLeave={(e) => { e.currentTarget.style.opacity = '0.55'; }}
-          title="Đóng"
+          onMouseEnter={(e) => {
+            e.currentTarget.style.color = 'var(--text-bright)';
+            e.currentTarget.style.background = 'rgba(0,0,0,0.12)';
+          }}
+          onMouseLeave={(e) => {
+            e.currentTarget.style.color = 'var(--text-muted)';
+            e.currentTarget.style.background = 'var(--bg-main, rgba(0,0,0,0.06))';
+          }}
+          title="Đóng thông báo"
         >
           ✕
-        </span>
+        </button>
+
+        {/* Thanh đếm ngược thời gian tự tắt */}
+        <div
+          style={{
+            position: 'absolute',
+            bottom: 0,
+            left: 0,
+            height: '2.5px',
+            background: typeConfig.color,
+            animation: `toastProgressAnim ${duration}ms linear forwards`,
+            borderBottomLeftRadius: '12px'
+          }}
+        />
       </div>
     </div>
   );

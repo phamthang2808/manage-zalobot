@@ -9,6 +9,7 @@ import OrdersView from './components/views/OrdersView';
 import WithdrawView from './components/views/WithdrawView';
 import AccountView from './components/views/AccountView';
 import BlogView from './components/views/BlogView';
+import DatDonView from './components/views/DatDonView';
 import AdminView from './components/dashboard/AdminView';
 import UserSidebar from './components/common/UserSidebar';
 import WorkspaceTopBar from './components/common/WorkspaceTopBar';
@@ -137,6 +138,18 @@ function App() {
         <ConfirmModal />
         <AdminView />
       </>
+    );
+  }
+
+  // Standalone Direct Order Page (/dat-ho, /dat-don, ?view=dat_don)
+  // Dành riêng cho khách vào link đặt hộ, giao diện sạch sẽ độc lập, không lẫn menu Bot Affiliate
+  if (view === 'dat_don' || view === 'dat-don' || view === 'dat_ho' || view === 'dat-ho') {
+    return (
+      <div style={{ minHeight: '100vh', minHeight: '100dvh', background: 'var(--bg-main, #fffaf5)' }}>
+        <ToastNotification />
+        <ConfirmModal />
+        <DatDonView />
+      </div>
     );
   }
 

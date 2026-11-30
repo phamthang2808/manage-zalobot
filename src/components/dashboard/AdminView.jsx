@@ -8,6 +8,7 @@ import OrdersTab from './OrdersTab';
 import PayoutsTab from './PayoutsTab';
 import AdminAnnouncementTab from './AdminAnnouncementTab';
 import AdminReelsConfigTab from './AdminReelsConfigTab';
+import AdminDatDonTab from './AdminDatDonTab';
 import MobileBottomNav from '../common/MobileBottomNav';
 import ToastNotification from '../common/ToastNotification';
 
@@ -42,6 +43,7 @@ export default function AdminView() {
               {activeTab === 'web_users' && <WebUsersTab />}
               {activeTab === 'orders' && <OrdersTab />}
               {activeTab === 'payouts' && <PayoutsTab />}
+              {activeTab === 'dat_don' && <AdminDatDonTab />}
               {activeTab === 'announcement' && <AdminAnnouncementTab />}
               {activeTab === 'reels_config' && <AdminReelsConfigTab />}
             </>

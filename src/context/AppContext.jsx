@@ -44,6 +44,8 @@ export function AppProvider({ children }) {
     if (path.includes('/orders') || search.includes('view=orders')) return 'orders';
     if (path.includes('/withdraw') || search.includes('view=withdraw')) return 'withdraw';
     if (path.includes('/account') || search.includes('view=account')) return 'account';
+    if (path.includes('/dat-don') || path.includes('/dat-ho') || search.includes('view=dat_don') || search.includes('view=dat-don') || search.includes('view=dat_ho') || search.includes('view=dat-ho') || hash.includes('dat-don') || hash.includes('dat_don') || hash.includes('dat-ho') || hash.includes('dat_ho')) return 'dat_don';
+    if (path.includes('/admin') || search.includes('view=admin') || hash.includes('admin')) return 'admin';
     return sessionStorage.getItem('adminView') || 'home';
   });
 
@@ -64,6 +66,8 @@ export function AppProvider({ children }) {
         setView('withdraw');
       } else if (path.includes('/account') || search.includes('view=account')) {
         setView('account');
+      } else if (path.includes('/dat-don') || path.includes('/dat-ho') || search.includes('view=dat_don') || search.includes('view=dat-don') || search.includes('view=dat_ho') || search.includes('view=dat-ho') || hash.includes('dat-don') || hash.includes('dat_don') || hash.includes('dat-ho') || hash.includes('dat_ho')) {
+        setView('dat_don');
       } else if (path.includes('/admin') || search.includes('view=admin') || hash.includes('admin')) {
         setView('admin');
       } else {
@@ -74,7 +78,17 @@ export function AppProvider({ children }) {
     return () => window.removeEventListener('popstate', handlePopState);
   }, []);
 
-  const [activeTab, setActiveTab] = useState(() => sessionStorage.getItem('adminTab') || 'dashboard');
+  const [activeTab, setActiveTab] = useState(() => {
+    try {
+      const params = new URLSearchParams(window.location.search);
+      const tabParam = params.get('tab');
+      if (tabParam) {
+        if (tabParam === 'dat_don' || tabParam === 'dat-don') return 'dat_don';
+        return tabParam;
+      }
+    } catch (e) {}
+    return sessionStorage.getItem('adminTab') || 'dashboard';
+  });
 
   // Theme
   const [theme, setTheme] = useState(() => localStorage.getItem('theme') || 'light');

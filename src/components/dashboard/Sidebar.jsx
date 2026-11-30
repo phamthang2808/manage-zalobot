@@ -77,6 +77,13 @@ export default function Sidebar() {
             )}
           </li>
           <li
+            className={`menu-item ${activeTab === 'dat_don' ? 'active' : ''}`}
+            onClick={() => { setActiveTab('dat_don'); sessionStorage.setItem('adminTab', 'dat_don'); sessionStorage.setItem('adminView', 'admin'); setSidebarOpen(false); }}
+          >
+            <i className="fa-solid fa-cart-flatbed" style={{ width: '17px', fontSize: '15px', display: 'flex', alignItems: 'center', justifyContent: 'center', color: '#ea580c' }}></i>
+            Đơn Đặt Hộ
+          </li>
+          <li
             className={`menu-item ${activeTab === 'announcement' ? 'active' : ''}`}
             onClick={() => { setActiveTab('announcement'); sessionStorage.setItem('adminTab', 'announcement'); sessionStorage.setItem('adminView', 'admin'); setSidebarOpen(false); }}
           >

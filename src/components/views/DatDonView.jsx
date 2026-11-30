@@ -257,26 +257,6 @@ export default function DatDonView() {
     reader.readAsDataURL(file);
   };
 
-  // Demo auto-fill
-  const fillDemoData = () => {
-    setFullName('Phạm Văn Demo');
-    setPhone('0987654321');
-    setSameZalo(true);
-    setZaloPhone('0987654321');
-    setProvince('Thành phố Hà Nội');
-    setWard('Phường Dịch Vọng Hậu');
-    setAddressDetail('Số 123 Đường Cầu Giấy');
-    setProducts([
-      { id: 1, link: 'https://shopee.vn/product/1917491634/49316909716', variant: 'Màu Xanh, Size L, SL: 1', note: 'Giao giờ hành chính', imageBase64: null }
-    ]);
-    setRulesAgreed(true);
-    if (vouchers && vouchers.length > 0) {
-      const avail = vouchers.find(v => !v.isExpired && (v.remainingQuantity === undefined || v.remainingQuantity > 0));
-      if (avail) setVoucherCode(avail.code);
-    }
-    if (showToast) showToast('Đã điền thử dữ liệu mẫu!', 'success');
-  };
-
   // Gửi đơn hàng
   const handleSubmit = async (e) => {
     e.preventDefault();
@@ -441,25 +421,8 @@ export default function DatDonView() {
           </div>
         </div>
 
-        {/* Nút Demo, Tra cứu & ThemeToggle */}
+        {/* Nút Tra cứu & ThemeToggle */}
         <div style={{ display: 'flex', alignItems: 'center', gap: '6px' }}>
-          <button
-            type="button"
-            onClick={fillDemoData}
-            style={{
-              padding: '5px 10px',
-              borderRadius: '16px',
-              border: '1px solid var(--color-primary, #ea580c)',
-              background: 'transparent',
-              color: 'var(--color-primary, #ea580c)',
-              fontSize: '11px',
-              fontWeight: '700',
-              cursor: 'pointer'
-            }}
-          >
-            ⚡ Điền mẫu
-          </button>
-
           <button
             type="button"
             onClick={() => setShowTrackModal(true)}

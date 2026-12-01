@@ -16,6 +16,7 @@ export default function AdminZaloBotTab() {
   const [showQrModal, setShowQrModal] = useState(false);
   const [isGeneratingQr, setIsGeneratingQr] = useState(false);
   const [isDisconnecting, setIsDisconnecting] = useState(false);
+  const [isRefreshing, setIsRefreshing] = useState(false);
   const [qrMessage, setQrMessage] = useState("");
   const pollTimerRef = useRef(null);
   const pollTimeoutRef = useRef(null);
@@ -73,9 +74,16 @@ export default function AdminZaloBotTab() {
     }
   };
 
-  const fetchBotStatus = async ({ isPolling = false } = {}) => {
+  const fetchBotStatus = async ({ isPolling = false, manual = false } = {}) => {
+    const startTime = Date.now();
+    if (manual) {
+      setIsRefreshing(true);
+    }
     try {
-      const res = await fetch(`${API_BASE}/bot/status`, getFetchOptions("GET"));
+      const res = await fetch(`${API_BASE}/bot/status?t=${Date.now()}`, {
+        ...getFetchOptions("GET"),
+        cache: "no-store",
+      });
       if (!res.ok) {
         if (!isPolling) {
           setBotState((prev) => ({
@@ -85,6 +93,7 @@ export default function AdminZaloBotTab() {
             status: "ERROR",
             lastError: "Không thể kiểm tra trạng thái Bot từ máy chủ.",
           }));
+          if (manual) notify("Không thể kiểm tra trạng thái Bot từ máy chủ.", "error");
         }
         return;
       }
@@ -106,20 +115,31 @@ export default function AdminZaloBotTab() {
           stopQrPolling();
           setShowQrModal(false);
           setIsGeneratingQr(false);
-          notify("🎉 Đã quét mã QR và đăng nhập Bot Zalo Chính thành công!", "success");
+          notify("Đã quét mã QR và đăng nhập Bot Zalo Chính thành công!", "success");
+        } else if (manual) {
+          notify(
+            `Bot Zalo đang hoạt động bình thường (${data.zaloUser?.name || "24/7"}).`,
+            "success"
+          );
         }
       } else if (nextStatus === "SCANNED") {
         setIsGeneratingQr(false);
-        setQrMessage("📱 Đã quét QR! Vui lòng bấm Xác nhận đăng nhập trên điện thoại Zalo.");
+        setQrMessage("Đã quét QR! Vui lòng bấm Xác nhận đăng nhập trên điện thoại Zalo.");
+        if (manual) notify("Bot đang chờ xác nhận đăng nhập trên điện thoại.", "info");
       } else if (nextStatus === "QR_READY" && data.qrBase64) {
         setIsGeneratingQr(false);
-        setQrMessage("🟢 Mã QR Zalo đã sẵn sàng! Mở App Zalo trên điện thoại quét ngay.");
+        setQrMessage("Mã QR Zalo đã sẵn sàng! Mở App Zalo trên điện thoại quét ngay.");
+        if (manual) notify("Bot đang chờ quét mã QR đăng nhập.", "info");
       } else if (nextStatus === "GENERATING_QR") {
-        setQrMessage("⏳ Đang nhận mã QR từ máy chủ Zalo (chờ 2-3 giây)...");
+        setQrMessage("Đang nhận mã QR từ máy chủ Zalo (chờ 2-3 giây)...");
+        if (manual) notify("Đang tạo mã QR từ máy chủ Zalo...", "info");
       } else if (nextStatus === "OFFLINE") {
         stopQrPolling();
         setIsGeneratingQr(false);
-        setQrMessage("⚠️ Tiến trình Bot Chính trên VPS đang tắt hoặc chưa cập nhật.");
+        setQrMessage("Tiến trình Bot Chính trên VPS đang tắt hoặc chưa cập nhật.");
+        if (manual) notify("Bot Zalo Chính hiện đang ngoại tuyến (Offline).", "warning");
+      } else if (manual) {
+        notify("Bot Zalo hiện đang bị ngắt kết nối, vui lòng quét lại mã QR.", "warning");
       }
     } catch (err) {
       if (!isPolling) {
@@ -130,6 +150,13 @@ export default function AdminZaloBotTab() {
           status: "OFFLINE",
           lastError: err.message,
         }));
+        if (manual) notify("Lỗi kết nối máy chủ: " + err.message, "error");
+      }
+    } finally {
+      if (manual) {
+        const elapsed = Date.now() - startTime;
+        const remain = Math.max(0, 350 - elapsed);
+        setTimeout(() => setIsRefreshing(false), remain);
       }
     }
   };
@@ -207,13 +234,13 @@ export default function AdminZaloBotTab() {
       const res = await fetch(`${API_BASE}/bot/disconnect`, getFetchOptions("POST"));
       const data = await res.json();
       if (res.ok && data.success !== false) {
-        notify("✅ " + (data.message || "Đã ngắt kết nối Bot Zalo thành công!"), "success");
+        notify(data.message || "Đã ngắt kết nối Bot Zalo thành công!", "success");
         await fetchBotStatus();
       } else {
-        notify("❌ " + (data.message || "Lỗi ngắt kết nối Bot"), "error");
+        notify(data.message || "Lỗi ngắt kết nối Bot", "error");
       }
     } catch (err) {
-      notify("❌ Lỗi kết nối: " + err.message, "error");
+      notify("Lỗi kết nối: " + err.message, "error");
     } finally {
       setIsDisconnecting(false);
     }
@@ -280,8 +307,8 @@ export default function AdminZaloBotTab() {
 
           <button
             type="button"
-            onClick={() => fetchBotStatus()}
-            disabled={botState.loading}
+            onClick={() => fetchBotStatus({ manual: true })}
+            disabled={botState.loading || isRefreshing}
             style={{
               padding: "8px 14px",
               borderRadius: "12px",
@@ -290,14 +317,15 @@ export default function AdminZaloBotTab() {
               color: c.btnSecText,
               fontSize: "12.5px",
               fontWeight: 700,
-              cursor: "pointer",
+              cursor: botState.loading || isRefreshing ? "not-allowed" : "pointer",
+              opacity: isRefreshing ? 0.8 : 1,
               display: "inline-flex",
               alignItems: "center",
               gap: "6px",
             }}
           >
-            <i className={`fa-solid fa-rotate ${botState.loading ? "fa-spin" : ""}`}></i>
-            <span>Kiểm tra lại</span>
+            <i className={`fa-solid fa-rotate ${botState.loading || isRefreshing ? "fa-spin" : ""}`}></i>
+            <span>{isRefreshing ? "Đang kiểm tra..." : "Kiểm tra lại"}</span>
           </button>
         </div>
 
@@ -347,16 +375,24 @@ export default function AdminZaloBotTab() {
                   </span>
                   <span
                     style={{
-                      fontSize: "11px",
+                      fontSize: "12px",
                       fontWeight: 700,
-                      padding: "3px 10px",
-                      borderRadius: "999px",
-                      background: c.emeraldBg,
-                      border: `1px solid ${c.emeraldBorder}`,
                       color: c.emeraldText,
+                      display: "inline-flex",
+                      alignItems: "center",
+                      gap: "6px",
                     }}
                   >
-                    🟢 Đang hoạt động 24/7
+                    <span
+                      style={{
+                        width: "7px",
+                        height: "7px",
+                        borderRadius: "50%",
+                        background: c.emeraldText,
+                        display: "inline-block",
+                      }}
+                    />
+                    <span>Đang hoạt động 24/7</span>
                   </span>
                 </div>
                 {botState.zaloUser?.uid && (

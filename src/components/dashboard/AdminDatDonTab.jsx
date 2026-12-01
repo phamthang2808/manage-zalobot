@@ -2,7 +2,8 @@ import React, { useState, useEffect } from 'react';
 import { useApp } from '../../context/AppContext';
 
 export default function AdminDatDonTab() {
-  const { API_URL_ROOT, token, showToast, showConfirm, setView } = useApp();
+  const { API_URL_ROOT, token, theme, showToast, showConfirm, setView } = useApp();
+  const isDark = theme === 'dark';
 
   const [subTab, setSubTab] = useState('orders'); // 'orders' | 'vouchers' | 'settings'
 
@@ -43,10 +44,25 @@ export default function AdminDatDonTab() {
   // Copy notification
   const [copiedId, setCopiedId] = useState(null);
 
-  const getHeaders = () => ({
-    'Authorization': `Bearer ${token}`,
-    'Content-Type': 'application/json'
-  });
+  const getHeaders = () => {
+    const h = { 'Content-Type': 'application/json' };
+    if (token && token !== 'session-cookie') {
+      h['Authorization'] = `Bearer ${token}`;
+    }
+    return h;
+  };
+
+  const getFetchOptions = (method = 'GET', bodyData = null) => {
+    const opts = {
+      method,
+      headers: getHeaders(),
+      credentials: 'include',
+    };
+    if (bodyData !== null) {
+      opts.body = JSON.stringify(bodyData);
+    }
+    return opts;
+  };
 
   useEffect(() => {
     if (subTab === 'orders') {
@@ -66,7 +82,7 @@ export default function AdminDatDonTab() {
       if (filterStatus) url += `status=${encodeURIComponent(filterStatus)}&`;
       if (searchKeyword.trim()) url += `search=${encodeURIComponent(searchKeyword.trim())}&`;
 
-      const res = await fetch(url, { headers: getHeaders() });
+      const res = await fetch(url, getFetchOptions('GET'));
       const data = await res.json();
       if (data && data.success && Array.isArray(data.data)) {
         setOrders(data.data);
@@ -84,7 +100,7 @@ export default function AdminDatDonTab() {
 
   const fetchStats = async () => {
     try {
-      const res = await fetch(`${API_URL_ROOT}/api/dat-don/admin/stats`, { headers: getHeaders() });
+      const res = await fetch(`${API_URL_ROOT}/api/dat-don/admin/stats`, getFetchOptions('GET'));
       const data = await res.json();
       if (data && data.success && data.data) {
         setOrderStats(data.data);
@@ -98,11 +114,10 @@ export default function AdminDatDonTab() {
 
   const handleUpdateStatus = async (orderId, newStatus) => {
     try {
-      const res = await fetch(`${API_URL_ROOT}/api/dat-don/admin/orders/${orderId}/status`, {
-        method: 'PUT',
-        headers: getHeaders(),
-        body: JSON.stringify({ status: newStatus })
-      });
+      const res = await fetch(
+        `${API_URL_ROOT}/api/dat-don/admin/orders/${orderId}/status`,
+        getFetchOptions('PUT', { status: newStatus })
+      );
       const data = await res.json();
       if (data.success) {
         setOrders(prev => prev.map(o => o.id === orderId ? { ...o, status: newStatus } : o));
@@ -118,11 +133,10 @@ export default function AdminDatDonTab() {
   const handleSaveNote = async () => {
     if (!selectedOrderForNote) return;
     try {
-      const res = await fetch(`${API_URL_ROOT}/api/dat-don/admin/orders/${selectedOrderForNote.id}/note`, {
-        method: 'PUT',
-        headers: getHeaders(),
-        body: JSON.stringify({ note: adminNoteInput })
-      });
+      const res = await fetch(
+        `${API_URL_ROOT}/api/dat-don/admin/orders/${selectedOrderForNote.id}/note`,
+        getFetchOptions('PUT', { note: adminNoteInput })
+      );
       const data = await res.json();
       if (data.success) {
         setOrders(prev => prev.map(o => o.id === selectedOrderForNote.id ? { ...o, adminNote: adminNoteInput } : o));
@@ -137,10 +151,10 @@ export default function AdminDatDonTab() {
   const handleDeleteOrder = (orderId) => {
     const doDelete = async () => {
       try {
-        const res = await fetch(`${API_URL_ROOT}/api/dat-don/admin/orders/${orderId}`, {
-          method: 'DELETE',
-          headers: getHeaders()
-        });
+        const res = await fetch(
+          `${API_URL_ROOT}/api/dat-don/admin/orders/${orderId}`,
+          getFetchOptions('DELETE')
+        );
         const data = await res.json();
         if (data.success) {
           setOrders(prev => prev.filter(o => o.id !== orderId));
@@ -217,8 +231,12 @@ export default function AdminDatDonTab() {
   const fetchVouchers = async () => {
     try {
       setLoadingVouchers(true);
-      const res = await fetch(`${API_URL_ROOT}/api/dat-don/admin/vouchers`, { headers: getHeaders() });
+      const res = await fetch(`${API_URL_ROOT}/api/dat-don/admin/vouchers`, getFetchOptions('GET'));
       const data = await res.json();
+      if (!res.ok) {
+        if (showToast) showToast(data?.message || 'Không thể tải danh sách voucher!', 'error');
+        return;
+      }
       if (data && data.success && Array.isArray(data.data)) {
         setVouchers(data.data);
       } else if (Array.isArray(data)) {
@@ -226,6 +244,7 @@ export default function AdminDatDonTab() {
       }
     } catch (err) {
       console.error(err);
+      if (showToast) showToast('Lỗi kết nối khi tải voucher!', 'error');
     } finally {
       setLoadingVouchers(false);
     }
@@ -237,18 +256,18 @@ export default function AdminDatDonTab() {
       setVoucherForm({
         code: v.code || '',
         description: v.description || '',
-        discountAmount: v.discountAmount || 0,
-        minOrderAmount: v.minOrderAmount || 0,
-        remainingQuantity: v.remainingQuantity !== undefined ? v.remainingQuantity : (v.remainingCount || 0),
+        discountAmount: v.discountAmount ?? 0,
+        minOrderAmount: v.minOrderAmount ?? 0,
+        remainingQuantity: v.remainingQuantity !== undefined ? v.remainingQuantity : (v.remainingCount ?? 0),
         isActive: v.isActive ?? true,
-        displayOrder: v.displayOrder || 0
+        displayOrder: v.displayOrder ?? 0
       });
     } else {
       setEditingVoucher(null);
       setVoucherForm({
         code: '',
-        description: 'Giảm 100.000 đ',
-        discountAmount: 100000,
+        description: '',
+        discountAmount: 0,
         minOrderAmount: 0,
         remainingQuantity: 10,
         isActive: true,
@@ -266,13 +285,17 @@ export default function AdminDatDonTab() {
         : `${API_URL_ROOT}/api/dat-don/admin/vouchers`;
       const method = editingVoucher ? 'PUT' : 'POST';
 
-      const res = await fetch(url, {
-        method,
-        headers: getHeaders(),
-        body: JSON.stringify(voucherForm)
-      });
+      const payload = {
+        ...voucherForm,
+        discountAmount: Number(voucherForm.discountAmount) || 0,
+        minOrderAmount: Number(voucherForm.minOrderAmount) || 0,
+        remainingQuantity: Number(voucherForm.remainingQuantity) || 0,
+        displayOrder: Number(voucherForm.displayOrder) || 0,
+      };
+
+      const res = await fetch(url, getFetchOptions(method, payload));
       const data = await res.json();
-      if (data.success) {
+      if (res.ok && data.success) {
         setShowVoucherModal(false);
         fetchVouchers();
         if (showToast) showToast(editingVoucher ? 'Đã cập nhật voucher!' : 'Đã tạo voucher mới!', 'success');
@@ -281,23 +304,27 @@ export default function AdminDatDonTab() {
       }
     } catch (err) {
       console.error(err);
+      if (showToast) showToast('Lỗi kết nối khi lưu voucher!', 'error');
     }
   };
 
   const handleDeleteVoucher = (vId) => {
     const doDelete = async () => {
       try {
-        const res = await fetch(`${API_URL_ROOT}/api/dat-don/admin/vouchers/${vId}`, {
-          method: 'DELETE',
-          headers: getHeaders()
-        });
+        const res = await fetch(
+          `${API_URL_ROOT}/api/dat-don/admin/vouchers/${vId}`,
+          getFetchOptions('DELETE')
+        );
         const data = await res.json();
-        if (data.success) {
+        if (res.ok && data.success) {
           fetchVouchers();
           if (showToast) showToast('Đã xóa voucher thành công!', 'success');
+        } else {
+          if (showToast) showToast(data?.message || 'Không thể xóa voucher!', 'error');
         }
       } catch (err) {
         console.error(err);
+        if (showToast) showToast('Lỗi kết nối khi xóa voucher!', 'error');
       }
     };
 
@@ -315,7 +342,7 @@ export default function AdminDatDonTab() {
   // Settings API
   const fetchSettings = async () => {
     try {
-      const res = await fetch(`${API_URL_ROOT}/api/dat-don/admin/settings`, { headers: getHeaders() });
+      const res = await fetch(`${API_URL_ROOT}/api/dat-don/admin/settings`, getFetchOptions('GET'));
       const data = await res.json();
       if (data && data.success && data.data) {
         setRulesContent(data.data.rules_content || '');
@@ -333,14 +360,13 @@ export default function AdminDatDonTab() {
     e.preventDefault();
     try {
       setSavingSettings(true);
-      const res = await fetch(`${API_URL_ROOT}/api/dat-don/admin/settings`, {
-        method: 'POST',
-        headers: getHeaders(),
-        body: JSON.stringify({
+      const res = await fetch(
+        `${API_URL_ROOT}/api/dat-don/admin/settings`,
+        getFetchOptions('POST', {
           rules_content: rulesContent,
           admin_emails: adminEmails
         })
-      });
+      );
       const data = await res.json();
       if (data.success) {
         if (showToast) showToast('Đã lưu cấu hình thành công!', 'success');
@@ -355,31 +381,46 @@ export default function AdminDatDonTab() {
   return (
     <div style={{ display: 'flex', flexDirection: 'column', gap: '24px' }}>
       
-      {/* Thẻ Thống Kê Header (Style chuẩn OverviewTab của admin-frontend) */}
+      {/* Thẻ Thống Kê Header (Đồng bộ màu xám & Dark Mode của hệ thống) */}
       <div style={{ display: 'grid', gridTemplateColumns: 'repeat(auto-fit, minmax(180px, 1fr))', gap: '14px' }}>
         <div className="data-card" style={{ padding: '16px 20px', borderRadius: '16px', background: 'var(--bg-card, #fff)', border: '1px solid var(--border-color, #e2e8f0)' }}>
-          <div style={{ fontSize: '12px', fontWeight: '600', color: 'var(--text-muted, #64748b)' }}>Tổng đơn đặt mã</div>
+          <div style={{ fontSize: '12px', fontWeight: '600', color: 'var(--text-muted, #64748b)', display: 'flex', alignItems: 'center', gap: '6px' }}>
+            <i className="fa-solid fa-layer-group" style={{ fontSize: '12px', color: 'var(--text-muted, #64748b)' }}></i>
+            <span>Tổng đơn đặt mã</span>
+          </div>
           <div style={{ fontSize: '24px', fontWeight: '800', color: 'var(--text-bright, #0f172a)', marginTop: '4px' }}>{orderStats.total || 0}</div>
         </div>
 
-        <div className="data-card" style={{ padding: '16px 20px', borderRadius: '16px', background: 'rgba(245, 158, 11, 0.05)', border: '1px solid rgba(245, 158, 11, 0.25)' }}>
-          <div style={{ fontSize: '12px', fontWeight: '700', color: '#d97706' }}>⏳ Chờ xử lý</div>
-          <div style={{ fontSize: '24px', fontWeight: '800', color: '#d97706', marginTop: '4px' }}>{orderStats.pending || 0}</div>
+        <div className="data-card" style={{ padding: '16px 20px', borderRadius: '16px', background: 'var(--bg-card, #fff)', border: '1px solid var(--border-color, #e2e8f0)' }}>
+          <div style={{ fontSize: '12px', fontWeight: '600', color: 'var(--text-muted, #64748b)', display: 'flex', alignItems: 'center', gap: '6px' }}>
+            <i className="fa-regular fa-clock" style={{ fontSize: '12px', color: 'var(--text-muted, #64748b)' }}></i>
+            <span>Chờ xử lý</span>
+          </div>
+          <div style={{ fontSize: '24px', fontWeight: '800', color: 'var(--text-bright, #0f172a)', marginTop: '4px' }}>{orderStats.pending || 0}</div>
         </div>
 
-        <div className="data-card" style={{ padding: '16px 20px', borderRadius: '16px', background: 'rgba(59, 130, 246, 0.05)', border: '1px solid rgba(59, 130, 246, 0.25)' }}>
-          <div style={{ fontSize: '12px', fontWeight: '700', color: '#2563eb' }}>🚀 Đang đặt</div>
-          <div style={{ fontSize: '24px', fontWeight: '800', color: '#2563eb', marginTop: '4px' }}>{orderStats.processing || 0}</div>
+        <div className="data-card" style={{ padding: '16px 20px', borderRadius: '16px', background: 'var(--bg-card, #fff)', border: '1px solid var(--border-color, #e2e8f0)' }}>
+          <div style={{ fontSize: '12px', fontWeight: '600', color: 'var(--text-muted, #64748b)', display: 'flex', alignItems: 'center', gap: '6px' }}>
+            <i className="fa-solid fa-spinner" style={{ fontSize: '12px', color: 'var(--text-muted, #64748b)' }}></i>
+            <span>Đang đặt</span>
+          </div>
+          <div style={{ fontSize: '24px', fontWeight: '800', color: 'var(--text-bright, #0f172a)', marginTop: '4px' }}>{orderStats.processing || 0}</div>
         </div>
 
-        <div className="data-card" style={{ padding: '16px 20px', borderRadius: '16px', background: 'rgba(16, 185, 129, 0.05)', border: '1px solid rgba(16, 185, 129, 0.25)' }}>
-          <div style={{ fontSize: '12px', fontWeight: '700', color: '#059669' }}>✅ Hoàn thành</div>
-          <div style={{ fontSize: '24px', fontWeight: '800', color: '#059669', marginTop: '4px' }}>{orderStats.completed || 0}</div>
+        <div className="data-card" style={{ padding: '16px 20px', borderRadius: '16px', background: 'var(--bg-card, #fff)', border: '1px solid var(--border-color, #e2e8f0)' }}>
+          <div style={{ fontSize: '12px', fontWeight: '600', color: 'var(--text-muted, #64748b)', display: 'flex', alignItems: 'center', gap: '6px' }}>
+            <i className="fa-regular fa-circle-check" style={{ fontSize: '12px', color: 'var(--text-muted, #64748b)' }}></i>
+            <span>Hoàn thành</span>
+          </div>
+          <div style={{ fontSize: '24px', fontWeight: '800', color: 'var(--text-bright, #0f172a)', marginTop: '4px' }}>{orderStats.completed || 0}</div>
         </div>
 
-        <div className="data-card" style={{ padding: '16px 20px', borderRadius: '16px', background: 'rgba(239, 68, 68, 0.05)', border: '1px solid rgba(239, 68, 68, 0.25)' }}>
-          <div style={{ fontSize: '12px', fontWeight: '700', color: '#dc2626' }}>❌ Đã hủy</div>
-          <div style={{ fontSize: '24px', fontWeight: '800', color: '#dc2626', marginTop: '4px' }}>{orderStats.cancelled || 0}</div>
+        <div className="data-card" style={{ padding: '16px 20px', borderRadius: '16px', background: 'var(--bg-card, #fff)', border: '1px solid var(--border-color, #e2e8f0)' }}>
+          <div style={{ fontSize: '12px', fontWeight: '600', color: 'var(--text-muted, #64748b)', display: 'flex', alignItems: 'center', gap: '6px' }}>
+            <i className="fa-regular fa-circle-xmark" style={{ fontSize: '12px', color: 'var(--text-muted, #64748b)' }}></i>
+            <span>Đã hủy</span>
+          </div>
+          <div style={{ fontSize: '24px', fontWeight: '800', color: 'var(--text-bright, #0f172a)', marginTop: '4px' }}>{orderStats.cancelled || 0}</div>
         </div>
       </div>
 
@@ -387,58 +428,70 @@ export default function AdminDatDonTab() {
       <div className="data-card" style={{ padding: '24px', borderRadius: '20px', background: 'var(--bg-card, #fff)', border: '1px solid var(--border-color, #e2e8f0)', boxShadow: '0 4px 16px rgba(0,0,0,0.03)' }}>
         
         {/* Navigation Sub-Tabs */}
-        <div style={{ display: 'flex', alignItems: 'center', justifyContent: 'space-between', flexWrap: 'wrap', gap: '14px', borderBottom: '2px solid var(--border-color, #f1f5f9)', paddingBottom: '16px', marginBottom: '20px' }}>
-          <div style={{ display: 'flex', gap: '8px' }}>
+        <div style={{ display: 'flex', alignItems: 'center', justifyContent: 'space-between', flexWrap: 'wrap', gap: '14px', borderBottom: '1px solid var(--border-color, #f1f5f9)', paddingBottom: '16px', marginBottom: '20px' }}>
+          <div style={{ display: 'flex', gap: '8px', flexWrap: 'wrap' }}>
             <button
               onClick={() => setSubTab('orders')}
               style={{
-                border: 'none',
+                border: '1px solid var(--border-color, transparent)',
                 padding: '9px 18px',
                 borderRadius: '12px',
                 fontSize: '13.5px',
                 fontWeight: subTab === 'orders' ? '700' : '600',
                 background: subTab === 'orders' ? 'linear-gradient(135deg, #f97316, #ea580c)' : 'var(--bg-main, #f8fafc)',
-                color: subTab === 'orders' ? '#fff' : 'var(--text-secondary, #64748b)',
+                color: subTab === 'orders' ? '#fff' : 'var(--text-muted, #64748b)',
                 cursor: 'pointer',
+                display: 'inline-flex',
+                alignItems: 'center',
+                gap: '8px',
                 boxShadow: subTab === 'orders' ? '0 3px 12px rgba(249, 115, 22, 0.25)' : 'none',
                 transition: 'all 0.2s'
               }}
             >
-              📦 Danh Sách Đơn Hàng
+              <i className="fa-solid fa-clipboard-list"></i>
+              <span>Danh Sách Đơn Hàng</span>
             </button>
             <button
               onClick={() => setSubTab('vouchers')}
               style={{
-                border: 'none',
+                border: '1px solid var(--border-color, transparent)',
                 padding: '9px 18px',
                 borderRadius: '12px',
                 fontSize: '13.5px',
                 fontWeight: subTab === 'vouchers' ? '700' : '600',
                 background: subTab === 'vouchers' ? 'linear-gradient(135deg, #f97316, #ea580c)' : 'var(--bg-main, #f8fafc)',
-                color: subTab === 'vouchers' ? '#fff' : 'var(--text-secondary, #64748b)',
+                color: subTab === 'vouchers' ? '#fff' : 'var(--text-muted, #64748b)',
                 cursor: 'pointer',
+                display: 'inline-flex',
+                alignItems: 'center',
+                gap: '8px',
                 boxShadow: subTab === 'vouchers' ? '0 3px 12px rgba(249, 115, 22, 0.25)' : 'none',
                 transition: 'all 0.2s'
               }}
             >
-              🎫 Quản Lý Vouchers
+              <i className="fa-solid fa-ticket"></i>
+              <span>Quản Lý Vouchers</span>
             </button>
             <button
               onClick={() => setSubTab('settings')}
               style={{
-                border: 'none',
+                border: '1px solid var(--border-color, transparent)',
                 padding: '9px 18px',
                 borderRadius: '12px',
                 fontSize: '13.5px',
                 fontWeight: subTab === 'settings' ? '700' : '600',
                 background: subTab === 'settings' ? 'linear-gradient(135deg, #f97316, #ea580c)' : 'var(--bg-main, #f8fafc)',
-                color: subTab === 'settings' ? '#fff' : 'var(--text-secondary, #64748b)',
+                color: subTab === 'settings' ? '#fff' : 'var(--text-muted, #64748b)',
                 cursor: 'pointer',
+                display: 'inline-flex',
+                alignItems: 'center',
+                gap: '8px',
                 boxShadow: subTab === 'settings' ? '0 3px 12px rgba(249, 115, 22, 0.25)' : 'none',
                 transition: 'all 0.2s'
               }}
             >
-              ⚙️ Cấu Hình Nội Quy
+              <i className="fa-solid fa-sliders"></i>
+              <span>Cấu Hình Nội Quy</span>
             </button>
           </div>
 
@@ -612,8 +665,9 @@ export default function AdminDatDonTab() {
 
                         <td style={{ padding: '14px 16px', verticalAlign: 'top', whiteSpace: 'nowrap' }}>
                           <div style={{ fontWeight: '700', color: 'var(--text-bright, #0f172a)' }}>{ord.fullName}</div>
-                          <div style={{ fontSize: '12px', color: 'var(--text-muted, #64748b)', marginTop: '2px' }}>
-                            📞 Nhận: {ord.phone}
+                          <div style={{ fontSize: '12px', color: 'var(--text-muted, #64748b)', marginTop: '2px', display: 'flex', alignItems: 'center', gap: '5px' }}>
+                            <i className="fa-solid fa-phone" style={{ fontSize: '10px', color: 'var(--text-muted, #64748b)' }}></i>
+                            <span>Nhận: {ord.phone}</span>
                           </div>
                           {ord.zaloPhone && (
                             <div style={{ fontSize: '12px', marginTop: '3px' }}>
@@ -729,8 +783,9 @@ export default function AdminDatDonTab() {
                                 ))}
 
                                 {ord.adminNote && (
-                                  <div style={{ fontSize: '11.5px', color: '#6d28d9', background: '#ede9fe', padding: '4px 8px', borderRadius: '6px' }}>
-                                    📌 Admin: {ord.adminNote}
+                                  <div style={{ fontSize: '11.5px', color: isDark ? '#c4b5fd' : '#6d28d9', background: isDark ? 'rgba(109, 40, 217, 0.2)' : '#ede9fe', padding: '4px 8px', borderRadius: '6px', display: 'flex', alignItems: 'center', gap: '5px' }}>
+                                    <i className="fa-solid fa-thumbtack" style={{ fontSize: '10px' }}></i>
+                                    <span>Admin: {ord.adminNote}</span>
                                   </div>
                                 )}
                               </div>
@@ -763,10 +818,10 @@ export default function AdminDatDonTab() {
                               cursor: 'pointer'
                             }}
                           >
-                            <option value="PENDING">⏳ Chờ xử lý</option>
-                            <option value="PROCESSING">🚀 Đang đặt</option>
-                            <option value="COMPLETED">✅ Hoàn thành</option>
-                            <option value="CANCELLED">❌ Đã hủy</option>
+                            <option value="PENDING">Chờ xử lý</option>
+                            <option value="PROCESSING">Đang đặt</option>
+                            <option value="COMPLETED">Hoàn thành</option>
+                            <option value="CANCELLED">Đã hủy</option>
                           </select>
                         </td>
 
@@ -942,7 +997,7 @@ export default function AdminDatDonTab() {
                 type="text"
                 value={adminEmails}
                 onChange={(e) => setAdminEmails(e.target.value)}
-                placeholder="admin@gmail.com, admin.demo@datdon.store"
+                placeholder="admin@gmail.com"
                 style={{
                   width: '100%',
                   padding: '12px 14px',
@@ -983,9 +1038,9 @@ export default function AdminDatDonTab() {
       {/* MODAL THÊM / SỬA VOUCHER */}
       {showVoucherModal && (
         <div style={{ position: 'fixed', inset: 0, zIndex: 9999, background: 'rgba(15, 23, 42, 0.65)', backdropFilter: 'blur(4px)', display: 'flex', alignItems: 'center', justifyContent: 'center', padding: '16px' }}>
-          <div style={{ background: 'var(--bg-card, #ffffff)', borderRadius: '24px', maxWidth: '460px', width: '100%', padding: '24px 28px', boxShadow: '0 20px 40px rgba(0,0,0,0.2)' }}>
-            <div style={{ display: 'flex', alignItems: 'center', justifyContent: 'space-between', borderBottom: '1px solid var(--border-color, #f1f5f9)', paddingBottom: '14px', marginBottom: '16px' }}>
-              <h3 style={{ margin: 0, fontSize: '17px', fontWeight: '800', color: 'var(--text-bright, #0f172a)' }}>
+          <div style={{ background: isDark ? '#1e293b' : '#ffffff', border: `1px solid ${isDark ? '#334155' : '#e2e8f0'}`, borderRadius: '20px', maxWidth: '460px', width: '100%', padding: '24px 28px', boxShadow: '0 20px 40px rgba(0,0,0,0.3)' }}>
+            <div style={{ display: 'flex', alignItems: 'center', justifyContent: 'space-between', borderBottom: `1px solid ${isDark ? '#334155' : '#f1f5f9'}`, paddingBottom: '14px', marginBottom: '16px' }}>
+              <h3 style={{ margin: 0, fontSize: '17px', fontWeight: '800', color: isDark ? '#f8fafc' : '#0f172a' }}>
                 {editingVoucher ? 'Chỉnh Sửa Voucher' : 'Thêm Voucher Mới'}
               </h3>
               <button
@@ -999,20 +1054,20 @@ export default function AdminDatDonTab() {
 
             <form onSubmit={handleSaveVoucher} style={{ display: 'flex', flexDirection: 'column', gap: '14px' }}>
               <div>
-                <label style={{ display: 'block', fontSize: '12px', fontWeight: '700', color: '#334155', marginBottom: '6px' }}>
-                  Mã Voucher (Ví dụ: 40K, 70K)
+                <label style={{ display: 'block', fontSize: '12px', fontWeight: '700', color: isDark ? '#cbd5e1' : '#334155', marginBottom: '6px' }}>
+                  Mã Voucher (Ví dụ: GIAM100K, FREESHIP)
                 </label>
                 <input
                   type="text"
                   required
                   value={voucherForm.code}
                   onChange={(e) => setVoucherForm({ ...voucherForm, code: e.target.value })}
-                  style={{ width: '100%', padding: '10px 12px', borderRadius: '10px', border: '1px solid var(--border-color, #e2e8f0)', fontSize: '13px', fontFamily: 'monospace', fontWeight: '700', outline: 'none', boxSizing: 'border-box' }}
+                  style={{ width: '100%', padding: '10px 12px', borderRadius: '10px', border: `1px solid ${isDark ? '#334155' : '#e2e8f0'}`, background: isDark ? '#0f172a' : '#f8fafc', color: isDark ? '#f8fafc' : '#0f172a', fontSize: '13px', fontFamily: 'monospace', fontWeight: '700', outline: 'none', boxSizing: 'border-box' }}
                 />
               </div>
 
               <div>
-                <label style={{ display: 'block', fontSize: '12px', fontWeight: '700', color: '#334155', marginBottom: '6px' }}>
+                <label style={{ display: 'block', fontSize: '12px', fontWeight: '700', color: isDark ? '#cbd5e1' : '#334155', marginBottom: '6px' }}>
                   Mô tả hiển thị (Ví dụ: Giảm 100.000 đ)
                 </label>
                 <input
@@ -1020,63 +1075,63 @@ export default function AdminDatDonTab() {
                   required
                   value={voucherForm.description}
                   onChange={(e) => setVoucherForm({ ...voucherForm, description: e.target.value })}
-                  style={{ width: '100%', padding: '10px 12px', borderRadius: '10px', border: '1px solid var(--border-color, #e2e8f0)', fontSize: '13px', outline: 'none', boxSizing: 'border-box' }}
+                  style={{ width: '100%', padding: '10px 12px', borderRadius: '10px', border: `1px solid ${isDark ? '#334155' : '#e2e8f0'}`, background: isDark ? '#0f172a' : '#f8fafc', color: isDark ? '#f8fafc' : '#0f172a', fontSize: '13px', outline: 'none', boxSizing: 'border-box' }}
                 />
               </div>
 
               <div style={{ display: 'grid', gridTemplateColumns: '1fr 1fr', gap: '12px' }}>
                 <div>
-                  <label style={{ display: 'block', fontSize: '12px', fontWeight: '700', color: '#334155', marginBottom: '6px' }}>
+                  <label style={{ display: 'block', fontSize: '12px', fontWeight: '700', color: isDark ? '#cbd5e1' : '#334155', marginBottom: '6px' }}>
                     Mức giảm (VNĐ)
                   </label>
                   <input
                     type="number"
                     value={voucherForm.discountAmount}
-                    onChange={(e) => setVoucherForm({ ...voucherForm, discountAmount: parseFloat(e.target.value) || 0 })}
-                    style={{ width: '100%', padding: '10px 12px', borderRadius: '10px', border: '1px solid var(--border-color, #e2e8f0)', fontSize: '13px', outline: 'none', boxSizing: 'border-box' }}
+                    onChange={(e) => setVoucherForm({ ...voucherForm, discountAmount: e.target.value })}
+                    style={{ width: '100%', padding: '10px 12px', borderRadius: '10px', border: `1px solid ${isDark ? '#334155' : '#e2e8f0'}`, background: isDark ? '#0f172a' : '#f8fafc', color: isDark ? '#f8fafc' : '#0f172a', fontSize: '13px', outline: 'none', boxSizing: 'border-box' }}
                   />
                 </div>
 
                 <div>
-                  <label style={{ display: 'block', fontSize: '12px', fontWeight: '700', color: '#334155', marginBottom: '6px' }}>
+                  <label style={{ display: 'block', fontSize: '12px', fontWeight: '700', color: isDark ? '#cbd5e1' : '#334155', marginBottom: '6px' }}>
                     Đơn tối thiểu (VNĐ)
                   </label>
                   <input
                     type="number"
                     value={voucherForm.minOrderAmount}
-                    onChange={(e) => setVoucherForm({ ...voucherForm, minOrderAmount: parseFloat(e.target.value) || 0 })}
-                    style={{ width: '100%', padding: '10px 12px', borderRadius: '10px', border: '1px solid var(--border-color, #e2e8f0)', fontSize: '13px', outline: 'none', boxSizing: 'border-box' }}
+                    onChange={(e) => setVoucherForm({ ...voucherForm, minOrderAmount: e.target.value })}
+                    style={{ width: '100%', padding: '10px 12px', borderRadius: '10px', border: `1px solid ${isDark ? '#334155' : '#e2e8f0'}`, background: isDark ? '#0f172a' : '#f8fafc', color: isDark ? '#f8fafc' : '#0f172a', fontSize: '13px', outline: 'none', boxSizing: 'border-box' }}
                   />
                 </div>
               </div>
 
               <div style={{ display: 'grid', gridTemplateColumns: '1fr 1fr', gap: '12px' }}>
                 <div>
-                  <label style={{ display: 'block', fontSize: '12px', fontWeight: '700', color: '#334155', marginBottom: '6px' }}>
+                  <label style={{ display: 'block', fontSize: '12px', fontWeight: '700', color: isDark ? '#cbd5e1' : '#334155', marginBottom: '6px' }}>
                     Số lượt còn lại
                   </label>
                   <input
                     type="number"
                     value={voucherForm.remainingQuantity}
-                    onChange={(e) => setVoucherForm({ ...voucherForm, remainingQuantity: parseInt(e.target.value) || 0 })}
-                    style={{ width: '100%', padding: '10px 12px', borderRadius: '10px', border: '1px solid var(--border-color, #e2e8f0)', fontSize: '13px', fontWeight: '700', outline: 'none', boxSizing: 'border-box' }}
+                    onChange={(e) => setVoucherForm({ ...voucherForm, remainingQuantity: e.target.value })}
+                    style={{ width: '100%', padding: '10px 12px', borderRadius: '10px', border: `1px solid ${isDark ? '#334155' : '#e2e8f0'}`, background: isDark ? '#0f172a' : '#f8fafc', color: isDark ? '#f8fafc' : '#0f172a', fontSize: '13px', fontWeight: '700', outline: 'none', boxSizing: 'border-box' }}
                   />
                 </div>
 
                 <div>
-                  <label style={{ display: 'block', fontSize: '12px', fontWeight: '700', color: '#334155', marginBottom: '6px' }}>
+                  <label style={{ display: 'block', fontSize: '12px', fontWeight: '700', color: isDark ? '#cbd5e1' : '#334155', marginBottom: '6px' }}>
                     Thứ tự hiển thị
                   </label>
                   <input
                     type="number"
                     value={voucherForm.displayOrder}
-                    onChange={(e) => setVoucherForm({ ...voucherForm, displayOrder: parseInt(e.target.value) || 0 })}
-                    style={{ width: '100%', padding: '10px 12px', borderRadius: '10px', border: '1px solid var(--border-color, #e2e8f0)', fontSize: '13px', outline: 'none', boxSizing: 'border-box' }}
+                    onChange={(e) => setVoucherForm({ ...voucherForm, displayOrder: e.target.value })}
+                    style={{ width: '100%', padding: '10px 12px', borderRadius: '10px', border: `1px solid ${isDark ? '#334155' : '#e2e8f0'}`, background: isDark ? '#0f172a' : '#f8fafc', color: isDark ? '#f8fafc' : '#0f172a', fontSize: '13px', outline: 'none', boxSizing: 'border-box' }}
                   />
                 </div>
               </div>
 
-              <label style={{ display: 'flex', alignItems: 'center', gap: '8px', fontSize: '13px', fontWeight: '700', color: '#334155', cursor: 'pointer', marginTop: '6px' }}>
+              <label style={{ display: 'flex', alignItems: 'center', gap: '8px', fontSize: '13px', fontWeight: '700', color: isDark ? '#cbd5e1' : '#334155', cursor: 'pointer', marginTop: '6px' }}>
                 <input
                   type="checkbox"
                   checked={voucherForm.isActive}
@@ -1086,11 +1141,11 @@ export default function AdminDatDonTab() {
                 <span>Kích hoạt voucher này</span>
               </label>
 
-              <div style={{ display: 'flex', justifyContent: 'flex-end', gap: '8px', marginTop: '10px', borderTop: '1px solid var(--border-color, #f1f5f9)', paddingTop: '14px' }}>
+              <div style={{ display: 'flex', justifyContent: 'flex-end', gap: '8px', marginTop: '10px', borderTop: `1px solid ${isDark ? '#334155' : '#f1f5f9'}`, paddingTop: '14px' }}>
                 <button
                   type="button"
                   onClick={() => setShowVoucherModal(false)}
-                  style={{ padding: '8px 18px', borderRadius: '10px', border: '1px solid var(--border-color, #e2e8f0)', background: 'var(--bg-main, #f8fafc)', fontSize: '13px', fontWeight: '600', cursor: 'pointer' }}
+                  style={{ padding: '8px 18px', borderRadius: '10px', border: `1px solid ${isDark ? '#334155' : '#e2e8f0'}`, background: isDark ? '#0f172a' : '#f8fafc', color: isDark ? '#cbd5e1' : '#334155', fontSize: '13px', fontWeight: '600', cursor: 'pointer' }}
                 >
                   Hủy
                 </button>
@@ -1109,9 +1164,9 @@ export default function AdminDatDonTab() {
       {/* MODAL GHI CHÚ ADMIN */}
       {selectedOrderForNote && (
         <div style={{ position: 'fixed', inset: 0, zIndex: 9999, background: 'rgba(15, 23, 42, 0.65)', backdropFilter: 'blur(4px)', display: 'flex', alignItems: 'center', justifyContent: 'center', padding: '16px' }}>
-          <div style={{ background: 'var(--bg-card, #ffffff)', borderRadius: '24px', maxWidth: '440px', width: '100%', padding: '24px 28px', boxShadow: '0 20px 40px rgba(0,0,0,0.2)' }}>
-            <div style={{ display: 'flex', alignItems: 'center', justifyContent: 'space-between', borderBottom: '1px solid var(--border-color, #f1f5f9)', paddingBottom: '14px', marginBottom: '16px' }}>
-              <h3 style={{ margin: 0, fontSize: '16px', fontWeight: '800', color: 'var(--text-bright, #0f172a)' }}>
+          <div style={{ background: isDark ? '#1e293b' : '#ffffff', border: `1px solid ${isDark ? '#334155' : '#e2e8f0'}`, borderRadius: '20px', maxWidth: '440px', width: '100%', padding: '24px 28px', boxShadow: '0 20px 40px rgba(0,0,0,0.3)' }}>
+            <div style={{ display: 'flex', alignItems: 'center', justifyContent: 'space-between', borderBottom: `1px solid ${isDark ? '#334155' : '#f1f5f9'}`, paddingBottom: '14px', marginBottom: '16px' }}>
+              <h3 style={{ margin: 0, fontSize: '16px', fontWeight: '800', color: isDark ? '#f8fafc' : '#0f172a' }}>
                 Ghi chú cho đơn: {selectedOrderForNote.orderCode}
               </h3>
               <button
@@ -1132,8 +1187,9 @@ export default function AdminDatDonTab() {
                 width: '100%',
                 padding: '12px',
                 borderRadius: '12px',
-                border: '1px solid var(--border-color, #e2e8f0)',
-                background: 'var(--bg-main, #f8fafc)',
+                border: `1px solid ${isDark ? '#334155' : '#e2e8f0'}`,
+                background: isDark ? '#0f172a' : '#f8fafc',
+                color: isDark ? '#f8fafc' : '#0f172a',
                 fontSize: '13px',
                 lineHeight: '1.5',
                 outline: 'none',
@@ -1145,7 +1201,7 @@ export default function AdminDatDonTab() {
               <button
                 type="button"
                 onClick={() => setSelectedOrderForNote(null)}
-                style={{ padding: '8px 16px', borderRadius: '10px', border: '1px solid var(--border-color, #e2e8f0)', background: 'var(--bg-main, #f8fafc)', fontSize: '13px', fontWeight: '600', cursor: 'pointer' }}
+                style={{ padding: '8px 16px', borderRadius: '10px', border: `1px solid ${isDark ? '#334155' : '#e2e8f0'}`, background: isDark ? '#0f172a' : '#f8fafc', color: isDark ? '#cbd5e1' : '#334155', fontSize: '13px', fontWeight: '600', cursor: 'pointer' }}
               >
                 Hủy
               </button>

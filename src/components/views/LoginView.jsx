@@ -96,24 +96,6 @@ export default function LoginView() {
     }
   };
 
-  const handleDemoAdminLogin = () => {
-    const demoAdminUser = {
-      id: 9999,
-      email: 'admin.demo@datdon.store',
-      fullName: 'Quản Trị Viên (Demo)',
-      role: 'SUPER_ADMIN',
-      isAdmin: true,
-      avatarUrl: 'https://api.dicebear.com/7.x/bottts/svg?seed=AdminDemo'
-    };
-    setToken('demo-admin-token-123456');
-    setUser(demoAdminUser);
-    sessionStorage.setItem('adminUser', JSON.stringify(demoAdminUser));
-    sessionStorage.setItem('adminView', 'admin');
-    sessionStorage.setItem('adminTab', 'dat_don');
-    setView('admin');
-    if (showToast) showToast('Đã đăng nhập vào trang Quản trị (Chế độ Demo)!', 'success');
-  };
-
   const handleGoogleLoginMobile = () => {
     const clientId = '195858897824-4h5ffebs0djtuncmhod98o0ca495ju71.apps.googleusercontent.com';
     const redirectUri = window.location.origin;
@@ -652,31 +634,6 @@ export default function LoginView() {
                 </div>
 
                 {/* Nút Demo Quản Trị 1-Chạm */}
-                <button
-                  type="button"
-                  onClick={handleDemoAdminLogin}
-                  style={{
-                    width: '100%',
-                    padding: '11px 14px',
-                    borderRadius: '12px',
-                    border: 'none',
-                    background: 'linear-gradient(135deg, #f59e0b, #d97706)',
-                    color: '#ffffff',
-                    fontWeight: '800',
-                    fontSize: '13px',
-                    cursor: 'pointer',
-                    display: 'flex',
-                    alignItems: 'center',
-                    justifyContent: 'center',
-                    gap: '8px',
-                    boxShadow: '0 4px 12px rgba(217, 119, 6, 0.25)',
-                    marginBottom: '14px'
-                  }}
-                >
-                  <span>⚡</span>
-                  <span>Đăng Nhập Nhanh Quản Trị (Bản Demo 1-Chạm)</span>
-                </button>
-
                 <div className="login-split-footer">
                   Bạn chưa có tài khoản?{' '}
                   <span onClick={() => setAuthMode('register')} style={{ color: '#ea580c', cursor: 'pointer', fontWeight: '700', textDecoration: 'underline' }}>

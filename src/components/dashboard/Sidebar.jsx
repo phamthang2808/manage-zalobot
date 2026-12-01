@@ -80,7 +80,11 @@ export default function Sidebar() {
             className={`menu-item ${activeTab === 'dat_don' ? 'active' : ''}`}
             onClick={() => { setActiveTab('dat_don'); sessionStorage.setItem('adminTab', 'dat_don'); sessionStorage.setItem('adminView', 'admin'); setSidebarOpen(false); }}
           >
-            <i className="fa-solid fa-cart-flatbed" style={{ width: '17px', fontSize: '15px', display: 'flex', alignItems: 'center', justifyContent: 'center', color: '#ea580c' }}></i>
+            <svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.8" strokeLinecap="round" strokeLinejoin="round" style={{ flexShrink: 0 }}>
+              <path d="M6 2 3 6v14a2 2 0 0 0 2 2h14a2 2 0 0 0 2-2V6l-3-4Z" />
+              <path d="M3 6h18" />
+              <path d="M16 10a4 4 0 0 1-8 0" />
+            </svg>
             Đơn Đặt Hộ
           </li>
           <li
@@ -94,14 +98,30 @@ export default function Sidebar() {
             className={`menu-item ${activeTab === 'reels_config' ? 'active' : ''}`}
             onClick={() => { setActiveTab('reels_config'); sessionStorage.setItem('adminTab', 'reels_config'); sessionStorage.setItem('adminView', 'admin'); setSidebarOpen(false); }}
           >
-            <i className="fa-brands fa-facebook" style={{ width: '17px', fontSize: '15px', display: 'flex', alignItems: 'center', justifyContent: 'center', color: '#1877F2' }}></i>
+            <svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.8" strokeLinecap="round" strokeLinejoin="round" style={{ flexShrink: 0 }}>
+              <rect width="18" height="18" x="3" y="3" rx="2" />
+              <path d="m9 8 6 4-6 4Z" />
+            </svg>
             Cấu hình Reels
           </li>
           <li
             className={`menu-item ${activeTab === 'zalo_bot' ? 'active' : ''}`}
             onClick={() => { setActiveTab('zalo_bot'); sessionStorage.setItem('adminTab', 'zalo_bot'); sessionStorage.setItem('adminView', 'admin'); setSidebarOpen(false); }}
           >
-            <i className="fa-solid fa-qrcode" style={{ width: '17px', fontSize: '15px', display: 'flex', alignItems: 'center', justifyContent: 'center', color: '#ea580c' }}></i>
+            <svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.8" strokeLinecap="round" strokeLinejoin="round" style={{ flexShrink: 0 }}>
+              <rect width="5" height="5" x="3" y="3" rx="1" />
+              <rect width="5" height="5" x="16" y="3" rx="1" />
+              <rect width="5" height="5" x="3" y="16" rx="1" />
+              <path d="M21 16h-3a2 2 0 0 0-2 2v3" />
+              <path d="M21 21v.01" />
+              <path d="M12 7v3a2 2 0 0 1-2 2H7" />
+              <path d="M3 12h.01" />
+              <path d="M12 3h.01" />
+              <path d="M12 16v.01" />
+              <path d="M16 12h1" />
+              <path d="M21 12v.01" />
+              <path d="M12 21v-1" />
+            </svg>
             Kết Nối Bot Zalo
           </li>
         </ul>

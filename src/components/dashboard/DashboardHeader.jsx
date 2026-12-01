@@ -17,6 +17,8 @@ export default function DashboardHeader({ activeTab, fetchData }) {
         {activeTab === 'payouts' && 'Danh Sách Yêu Cầu Rút Tiền'}
         {activeTab === 'dat_don' && 'Quản Lý Đặt Mã Giảm Giá (Đơn Hàng & Voucher)'}
         {activeTab === 'announcement' && 'Cấu Hình Thông Báo Popup Website'}
+        {activeTab === 'reels_config' && 'Cấu Hình Mua Qua Reels Facebook'}
+        {activeTab === 'zalo_bot' && 'Kết Nối & Quản Lý Bot Zalo Chính'}
       </h1>
       <div className="admin-profile">
         <span className="admin-name">{user?.fullName || 'Admin'}</span>

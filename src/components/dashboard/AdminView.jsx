@@ -9,6 +9,7 @@ import PayoutsTab from './PayoutsTab';
 import AdminAnnouncementTab from './AdminAnnouncementTab';
 import AdminReelsConfigTab from './AdminReelsConfigTab';
 import AdminDatDonTab from './AdminDatDonTab';
+import AdminZaloBotTab from './AdminZaloBotTab';
 import MobileBottomNav from '../common/MobileBottomNav';
 import ToastNotification from '../common/ToastNotification';
 
@@ -46,6 +47,7 @@ export default function AdminView() {
               {activeTab === 'dat_don' && <AdminDatDonTab />}
               {activeTab === 'announcement' && <AdminAnnouncementTab />}
               {activeTab === 'reels_config' && <AdminReelsConfigTab />}
+              {activeTab === 'zalo_bot' && <AdminZaloBotTab />}
             </>
           )}
         </section>

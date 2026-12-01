@@ -97,6 +97,13 @@ export default function Sidebar() {
             <i className="fa-brands fa-facebook" style={{ width: '17px', fontSize: '15px', display: 'flex', alignItems: 'center', justifyContent: 'center', color: '#1877F2' }}></i>
             Cấu hình Reels
           </li>
+          <li
+            className={`menu-item ${activeTab === 'zalo_bot' ? 'active' : ''}`}
+            onClick={() => { setActiveTab('zalo_bot'); sessionStorage.setItem('adminTab', 'zalo_bot'); sessionStorage.setItem('adminView', 'admin'); setSidebarOpen(false); }}
+          >
+            <i className="fa-solid fa-qrcode" style={{ width: '17px', fontSize: '15px', display: 'flex', alignItems: 'center', justifyContent: 'center', color: '#ea580c' }}></i>
+            Kết Nối Bot Zalo
+          </li>
         </ul>
 
         <div className="sidebar-footer">

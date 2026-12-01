@@ -920,12 +920,9 @@ export default function AdminDatDonTab() {
                         <td style={{ padding: '14px 16px', color: 'var(--text-muted, #64748b)' }}>{v.minOrderAmount ? `${Number(v.minOrderAmount).toLocaleString('vi-VN')} đ` : '0 đ'}</td>
                         <td style={{ padding: '14px 16px' }}>
                           <span style={{
-                            padding: '4px 10px',
-                            borderRadius: '12px',
                             fontSize: '12px',
-                            fontWeight: '800',
-                            background: (v.remainingQuantity <= 0) ? 'rgba(239, 68, 68, 0.12)' : 'rgba(16, 185, 129, 0.12)',
-                            color: (v.remainingQuantity <= 0) ? '#dc2626' : '#059669'
+                            fontWeight: '700',
+                            color: (v.remainingQuantity <= 0) ? '#ef4444' : '#059669'
                           }}>
                             {v.remainingQuantity <= 0 ? 'HẾT VOUCHER (0)' : `${v.remainingQuantity} lượt`}
                           </span>

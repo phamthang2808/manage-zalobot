@@ -504,45 +504,46 @@ export default function AdminDatDonTab() {
                 if (showToast) showToast(`Đã sao chép link đặt hộ: ${url}`, 'success');
               }}
               style={{
-                padding: '8px 16px',
+                padding: '8px 14px',
                 borderRadius: '10px',
-                border: '1.5px solid #f97316',
-                background: 'rgba(249, 115, 22, 0.08)',
-                color: '#ea580c',
+                border: '1px solid var(--border-color, #e2e8f0)',
+                background: 'var(--bg-main, #f8fafc)',
+                color: 'var(--text-main, #475569)',
                 fontSize: '13px',
-                fontWeight: '700',
+                fontWeight: '600',
                 cursor: 'pointer',
                 display: 'inline-flex',
                 alignItems: 'center',
                 gap: '6px',
                 transition: 'all 0.2s'
               }}
-              title="Sao chép link trực tiếp gửi cho khách trên Zalo"
+              title="Sao chép link form đặt hộ (/dat-ho) gửi cho khách"
             >
-              <i className="fa-solid fa-copy"></i>
-              <span>Copy Link Gửi Khách (/dat-ho)</span>
+              <i className="fa-regular fa-copy" style={{ color: 'var(--text-muted, #64748b)' }}></i>
+              <span>Link form đặt hộ</span>
             </button>
 
             <button
               type="button"
               onClick={() => window.open('/dat-ho', '_blank')}
               style={{
-                padding: '8px 16px',
+                padding: '8px 14px',
                 borderRadius: '10px',
-                border: '1.5px solid #6366f1',
-                background: 'rgba(99, 102, 241, 0.08)',
-                color: '#6366f1',
+                border: '1px solid var(--border-color, #e2e8f0)',
+                background: 'var(--bg-main, #f8fafc)',
+                color: 'var(--text-main, #475569)',
                 fontSize: '13px',
-                fontWeight: '700',
+                fontWeight: '600',
                 cursor: 'pointer',
                 display: 'inline-flex',
                 alignItems: 'center',
                 gap: '6px',
                 transition: 'all 0.2s'
               }}
+              title="Mở trang form đặt hộ (/dat-ho) trong tab mới"
             >
-              <i className="fa-solid fa-arrow-up-right-from-square"></i>
-              <span>Mở Xem Trang Khách</span>
+              <i className="fa-solid fa-arrow-up-right-from-square" style={{ color: 'var(--text-muted, #64748b)' }}></i>
+              <span>Mở trang đặt hộ</span>
             </button>
 
             {subTab === 'vouchers' && (

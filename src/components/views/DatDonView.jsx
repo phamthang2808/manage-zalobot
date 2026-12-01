@@ -77,6 +77,7 @@ export default function DatDonView() {
 
   // 5. Nội quy & Cam kết
   const [rulesAgreed, setRulesAgreed] = useState(false);
+  const [rulesError, setRulesError] = useState(false);
   const [showRulesModal, setShowRulesModal] = useState(false);
   const [rulesContent, setRulesContent] = useState('');
 
@@ -161,6 +162,12 @@ export default function DatDonView() {
     } catch (err) {
       console.error(err);
     }
+  };
+
+  const handleCloseAndAgreeRules = () => {
+    setRulesAgreed(true);
+    setRulesError(false);
+    setShowRulesModal(false);
   };
 
   // Định vị GPS lấy địa chỉ tự động
@@ -279,8 +286,15 @@ export default function DatDonView() {
     }
 
     if (!rulesAgreed) {
-      return showToast ? showToast('Vui lòng tích chọn cam kết đồng ý với nội quy đặt hàng!', 'warning') : alert('Chưa tích đồng ý');
+      setRulesError(true);
+      if (showToast) {
+        showToast('Lưu ý: Bạn chưa tích chọn "Tôi đã đọc và đồng ý với nội quy đặt hàng"!', 'warning');
+      } else {
+        alert('Lưu ý: Bạn chưa tích chọn "Tôi đã đọc và đồng ý với nội quy đặt hàng"!');
+      }
+      return;
     }
+    setRulesError(false);
 
     setSubmitting(true);
     try {
@@ -510,7 +524,7 @@ export default function DatDonView() {
         )}
 
         {/* THẺ FORM GỌN GÀNG */}
-        <form onSubmit={handleSubmit} style={{
+        <form noValidate onSubmit={handleSubmit} style={{
           background: 'var(--bg-card)',
           border: '1px solid var(--border-color)',
           borderRadius: '16px',
@@ -1041,15 +1055,51 @@ export default function DatDonView() {
               </button>
             </div>
 
-            <label style={{ display: 'flex', alignItems: 'flex-start', gap: '8px', fontSize: '12px', color: 'var(--text-main)', cursor: 'pointer' }}>
+            <label style={{
+              display: 'flex',
+              alignItems: 'flex-start',
+              gap: '8px',
+              fontSize: '12px',
+              color: 'var(--text-main)',
+              cursor: 'pointer',
+              padding: rulesError && !rulesAgreed ? '6px 8px' : '0',
+              borderRadius: '8px',
+              border: rulesError && !rulesAgreed ? '1px solid rgba(245, 158, 11, 0.5)' : '1px solid transparent',
+              background: rulesError && !rulesAgreed ? 'rgba(245, 158, 11, 0.08)' : 'transparent',
+              transition: 'all 0.2s'
+            }}>
               <input
                 type="checkbox"
                 checked={rulesAgreed}
-                onChange={(e) => setRulesAgreed(e.target.checked)}
+                onChange={() => {
+                  if (!rulesAgreed) {
+                    setShowRulesModal(true);
+                  } else {
+                    setRulesAgreed(false);
+                  }
+                }}
                 style={{ marginTop: '2px', accentColor: '#ea580c', cursor: 'pointer' }}
               />
               <span>Tôi đã đọc và đồng ý với nội quy đặt hàng.</span>
             </label>
+
+            {rulesError && !rulesAgreed && (
+              <div style={{
+                display: 'flex',
+                alignItems: 'center',
+                gap: '6px',
+                padding: '7px 10px',
+                borderRadius: '8px',
+                background: 'rgba(245, 158, 11, 0.12)',
+                border: '1px solid rgba(245, 158, 11, 0.35)',
+                color: '#d97706',
+                fontSize: '12px',
+                fontWeight: '600'
+              }}>
+                <i className="fa-solid fa-triangle-exclamation"></i>
+                <span>Lưu ý: Bạn chưa tích đồng ý nội quy đặt hàng! Hãy tích chọn ô trên trước khi đặt đơn.</span>
+              </div>
+            )}
           </div>
 
           {/* 6. NÚT XÁC NHẬN ĐẶT ĐƠN */}
@@ -1419,19 +1469,24 @@ export default function DatDonView() {
 
       {/* MODAL NỘI QUY */}
       {showRulesModal && (
-        <div style={{
-          position: 'fixed',
-          top: 0,
-          left: 0,
-          right: 0,
-          bottom: 0,
-          background: 'rgba(0,0,0,0.6)',
-          display: 'flex',
-          alignItems: 'center',
-          justifyContent: 'center',
-          zIndex: 10000,
-          padding: '16px'
-        }}>
+        <div
+          onClick={(e) => {
+            if (e.target === e.currentTarget) handleCloseAndAgreeRules();
+          }}
+          style={{
+            position: 'fixed',
+            top: 0,
+            left: 0,
+            right: 0,
+            bottom: 0,
+            background: 'rgba(0,0,0,0.6)',
+            display: 'flex',
+            alignItems: 'center',
+            justifyContent: 'center',
+            zIndex: 10000,
+            padding: '16px'
+          }}
+        >
           <div style={{
             background: 'var(--bg-card)',
             borderRadius: '16px',
@@ -1448,7 +1503,7 @@ export default function DatDonView() {
               </h3>
               <button
                 type="button"
-                onClick={() => setShowRulesModal(false)}
+                onClick={handleCloseAndAgreeRules}
                 style={{ border: 'none', background: 'transparent', fontSize: '16px', color: 'var(--text-muted)', cursor: 'pointer' }}
               >
                 ✕
@@ -1470,7 +1525,7 @@ export default function DatDonView() {
             </div>
             <button
               type="button"
-              onClick={() => { setRulesAgreed(true); setShowRulesModal(false); }}
+              onClick={handleCloseAndAgreeRules}
               style={{
                 width: '100%',
                 height: '40px',

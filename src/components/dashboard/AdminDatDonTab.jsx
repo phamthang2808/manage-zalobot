@@ -1,5 +1,6 @@
 import React, { useState, useEffect } from 'react';
 import { useApp } from '../../context/AppContext';
+import DatDonRulesModal from '../common/DatDonRulesModal';
 
 export default function AdminDatDonTab() {
   const { API_URL_ROOT, token, theme, showToast, showConfirm, setView } = useApp();
@@ -37,9 +38,14 @@ export default function AdminDatDonTab() {
   });
 
   // Settings State
+  const [rulesTitle, setRulesTitle] = useState('Nội Quy Đặt Hàng');
+  const [rulesImageUrl, setRulesImageUrl] = useState('');
+  const [rulesImagePreview, setRulesImagePreview] = useState('');
   const [rulesContent, setRulesContent] = useState('');
   const [adminEmails, setAdminEmails] = useState('');
   const [savingSettings, setSavingSettings] = useState(false);
+  const [uploadingRulesImage, setUploadingRulesImage] = useState(false);
+  const [previewRulesOpen, setPreviewRulesOpen] = useState(false);
 
   // Copy notification
   const [copiedId, setCopiedId] = useState(null);
@@ -340,15 +346,96 @@ export default function AdminDatDonTab() {
   };
 
   // Settings API
+  const resolveRulesImageUrl = (url) => {
+    if (!url) return '';
+    if (url.startsWith('blob:') || url.startsWith('data:') || url.startsWith('http://') || url.startsWith('https://')) {
+      return url;
+    }
+    return `${API_URL_ROOT || ''}${url.startsWith('/') ? '' : '/'}${url}`;
+  };
+
+  const compressRulesImageToBase64 = (file, maxWidth = 700, quality = 0.72) => {
+    return new Promise((resolve) => {
+      const reader = new FileReader();
+      reader.readAsDataURL(file);
+      reader.onload = (event) => {
+        const img = new Image();
+        img.src = event.target.result;
+        img.onload = () => {
+          let { width, height } = img;
+          if (width > maxWidth) {
+            height = Math.round((height * maxWidth) / width);
+            width = maxWidth;
+          }
+          const canvas = document.createElement('canvas');
+          canvas.width = width;
+          canvas.height = height;
+          const ctx = canvas.getContext('2d');
+          ctx.drawImage(img, 0, 0, width, height);
+          resolve(canvas.toDataURL('image/jpeg', quality));
+        };
+        img.onerror = () => resolve(event.target.result);
+      };
+      reader.onerror = () => resolve('');
+    });
+  };
+
+  const handleUploadRulesImage = async (e) => {
+    const file = e.target.files?.[0];
+    if (!file) return;
+
+    try {
+      setRulesImagePreview(URL.createObjectURL(file));
+    } catch (_) {}
+
+    setUploadingRulesImage(true);
+    try {
+      const formBody = new FormData();
+      formBody.append('file', file);
+      const authHeaders = {};
+      if (token && token !== 'session-cookie') {
+        authHeaders['Authorization'] = `Bearer ${token}`;
+      }
+
+      const res = await fetch(`${API_URL_ROOT}/api/dat-don/admin/rules/upload-image`, {
+        method: 'POST',
+        headers: authHeaders,
+        body: formBody,
+        credentials: 'include'
+      });
+
+      const resData = await res.json().catch(() => ({}));
+      if (res.ok && (resData.imageUrl || resData.url)) {
+        setRulesImageUrl(resData.imageUrl || resData.url);
+        if (showToast) showToast('Upload ảnh nội quy thành công!', 'success');
+      } else {
+        const compressed = await compressRulesImageToBase64(file);
+        setRulesImageUrl(compressed);
+        if (showToast) showToast('Đã chèn ảnh nội quy trực tiếp thành công!', 'success');
+      }
+    } catch (err) {
+      const compressed = await compressRulesImageToBase64(file);
+      setRulesImageUrl(compressed);
+      if (showToast) showToast('Đã chèn ảnh nội quy trực tiếp thành công!', 'success');
+    } finally {
+      setUploadingRulesImage(false);
+    }
+  };
+
   const fetchSettings = async () => {
     try {
       const res = await fetch(`${API_URL_ROOT}/api/dat-don/admin/settings`, getFetchOptions('GET'));
       const data = await res.json();
       if (data && data.success && data.data) {
         setRulesContent(data.data.rules_content || '');
+        setRulesTitle(data.data.rules_title || data.rulesTitle || 'Nội Quy Đặt Hàng');
+        setRulesImageUrl(data.data.rules_image_url || data.rulesImageUrl || '');
+        setRulesImagePreview('');
         setAdminEmails(data.data.admin_emails || '');
       } else if (data) {
         setRulesContent(data.rules || '');
+        if (data.rulesTitle) setRulesTitle(data.rulesTitle);
+        if (data.rulesImageUrl !== undefined) setRulesImageUrl(data.rulesImageUrl);
         setAdminEmails(data.adminEmails || '');
       }
     } catch (err) {
@@ -364,15 +451,20 @@ export default function AdminDatDonTab() {
         `${API_URL_ROOT}/api/dat-don/admin/settings`,
         getFetchOptions('POST', {
           rules_content: rulesContent,
+          rules_title: rulesTitle,
+          rules_image_url: rulesImageUrl,
           admin_emails: adminEmails
         })
       );
       const data = await res.json();
       if (data.success) {
-        if (showToast) showToast('Đã lưu cấu hình thành công!', 'success');
+        if (showToast) showToast('Đã lưu cấu hình nội quy thành công!', 'success');
+      } else {
+        if (showToast) showToast(data.message || 'Không thể lưu cấu hình!', 'error');
       }
     } catch (err) {
       console.error(err);
+      if (showToast) showToast('Lỗi kết nối máy chủ khi lưu cấu hình!', 'error');
     } finally {
       setSavingSettings(false);
     }
@@ -963,15 +1055,158 @@ export default function AdminDatDonTab() {
 
         {/* 3. SUB-TAB SETTINGS */}
         {subTab === 'settings' && (
-          <form onSubmit={handleSaveSettings} style={{ display: 'flex', flexDirection: 'column', gap: '20px', maxWidth: '720px' }}>
+          <form onSubmit={handleSaveSettings} style={{ display: 'flex', flexDirection: 'column', gap: '20px', maxWidth: '760px' }}>
+            {/* Tiêu đề Popup */}
             <div>
               <label style={{ display: 'block', fontSize: '13px', fontWeight: '700', color: 'var(--text-bright, #0f172a)', marginBottom: '8px' }}>
-                Nội Quy Đặt Hàng (Khách đọc trong popup trước khi đặt đơn)
+                Tiêu Đề Popup Nội Quy
+              </label>
+              <input
+                type="text"
+                value={rulesTitle}
+                onChange={(e) => setRulesTitle(e.target.value)}
+                placeholder="Ví dụ: Nội Quy Đặt Hàng"
+                style={{
+                  width: '100%',
+                  padding: '12px 14px',
+                  borderRadius: '12px',
+                  border: '1px solid var(--border-color, #e2e8f0)',
+                  background: 'var(--bg-main, #f8fafc)',
+                  fontSize: '13px',
+                  color: 'var(--text-main, #1e293b)',
+                  outline: 'none',
+                  boxSizing: 'border-box'
+                }}
+              />
+            </div>
+
+            {/* Hình ảnh Nội Quy (Upload ảnh hoặc dán link + Preview) */}
+            <div>
+              <div style={{ display: 'flex', alignItems: 'center', justifyContent: 'space-between', marginBottom: '8px', gap: '8px' }}>
+                <label style={{ fontSize: '13px', fontWeight: '700', color: 'var(--text-bright, #0f172a)' }}>
+                  Hình Ảnh Nội Quy / Banner Hướng Dẫn (Tùy chọn)
+                </label>
+                {uploadingRulesImage && (
+                  <span style={{ color: '#ea580c', fontSize: '12px', fontWeight: '700' }}>
+                    <i className="fa-solid fa-spinner fa-spin" style={{ marginRight: '5px' }}></i>
+                    Đang tải ảnh lên...
+                  </span>
+                )}
+              </div>
+
+              <div style={{ display: 'flex', gap: '10px', alignItems: 'center', flexWrap: 'wrap' }}>
+                <input
+                  type="text"
+                  value={rulesImageUrl}
+                  onChange={(e) => {
+                    setRulesImagePreview('');
+                    setRulesImageUrl(e.target.value);
+                  }}
+                  placeholder="Dán link ảnh https://... hoặc bấm Tải ảnh lên"
+                  style={{
+                    flex: 1,
+                    minWidth: '240px',
+                    padding: '12px 14px',
+                    borderRadius: '12px',
+                    border: '1px solid var(--border-color, #e2e8f0)',
+                    background: 'var(--bg-main, #f8fafc)',
+                    fontSize: '13px',
+                    color: 'var(--text-main, #1e293b)',
+                    outline: 'none',
+                    boxSizing: 'border-box'
+                  }}
+                />
+                <label
+                  style={{
+                    padding: '11px 16px',
+                    borderRadius: '12px',
+                    border: '1px solid var(--border-color, #e2e8f0)',
+                    background: 'var(--bg-main, #f8fafc)',
+                    color: 'var(--text-main, #475469)',
+                    fontSize: '13px',
+                    fontWeight: '700',
+                    cursor: 'pointer',
+                    display: 'inline-flex',
+                    alignItems: 'center',
+                    gap: '7px',
+                    whiteSpace: 'nowrap'
+                  }}
+                >
+                  <i className="fa-solid fa-cloud-arrow-up" style={{ color: 'var(--text-muted, #64748b)' }}></i>
+                  <span>Tải ảnh lên</span>
+                  <input
+                    type="file"
+                    accept="image/*"
+                    onChange={handleUploadRulesImage}
+                    style={{ display: 'none' }}
+                  />
+                </label>
+              </div>
+
+              {(rulesImagePreview || rulesImageUrl) && (
+                <div style={{
+                  marginTop: '12px',
+                  borderRadius: '14px',
+                  overflow: 'hidden',
+                  border: '1px solid var(--border-color, #e2e8f0)',
+                  maxWidth: '400px',
+                  background: 'var(--bg-main, #0f172a)'
+                }}>
+                  <div style={{ width: '100%', maxHeight: '220px', overflow: 'hidden', display: 'flex', justifyContent: 'center' }}>
+                    <img
+                      src={rulesImagePreview || resolveRulesImageUrl(rulesImageUrl)}
+                      alt="Ảnh nội quy hiện tại"
+                      style={{ width: '100%', maxHeight: '220px', objectFit: 'contain', display: 'block' }}
+                    />
+                  </div>
+                  <div style={{
+                    padding: '8px 12px',
+                    background: 'var(--bg-card, #ffffff)',
+                    borderTop: '1px solid var(--border-color, #e2e8f0)',
+                    display: 'flex',
+                    alignItems: 'center',
+                    justifyContent: 'space-between'
+                  }}>
+                    <span style={{ fontSize: '12px', color: 'var(--text-muted, #64748b)', fontWeight: '600' }}>
+                      <i className="fa-regular fa-image" style={{ marginRight: '6px' }}></i>
+                      Ảnh popup nội quy
+                    </span>
+                    <button
+                      type="button"
+                      onClick={() => {
+                        setRulesImagePreview('');
+                        setRulesImageUrl('');
+                      }}
+                      style={{
+                        background: 'transparent',
+                        border: 'none',
+                        color: '#ef4444',
+                        fontSize: '12px',
+                        fontWeight: '700',
+                        cursor: 'pointer',
+                        display: 'inline-flex',
+                        alignItems: 'center',
+                        gap: '4px'
+                      }}
+                    >
+                      <i className="fa-solid fa-trash-can"></i>
+                      <span>Xóa ảnh</span>
+                    </button>
+                  </div>
+                </div>
+              )}
+            </div>
+
+            {/* Nội dung văn bản hỗ trợ Markdown */}
+            <div>
+              <label style={{ display: 'block', fontSize: '13px', fontWeight: '700', color: 'var(--text-bright, #0f172a)', marginBottom: '8px' }}>
+                Nội Quy Đặt Hàng (Hỗ trợ in đậm & link để khách đọc trong popup)
               </label>
               <textarea
                 rows="6"
                 value={rulesContent}
                 onChange={(e) => setRulesContent(e.target.value)}
+                placeholder={'1. **Đơn hàng áp dụng...**\n2. Mọi thắc mắc liên hệ [Zalo Admin](https://zalo.me/...)'}
                 style={{
                   width: '100%',
                   padding: '12px 14px',
@@ -985,6 +1220,9 @@ export default function AdminDatDonTab() {
                   boxSizing: 'border-box'
                 }}
               />
+              <span style={{ fontSize: '12px', color: 'var(--text-muted, #64748b)', marginTop: '6px', display: 'block' }}>
+                Mẹo: Dùng <code>**chữ in đậm**</code> để nhấn mạnh lưu ý quan trọng, hoặc <code>[Tên link](https://...)</code> để gắn link Zalo/hướng dẫn.
+              </span>
             </div>
 
             <div>
@@ -1010,24 +1248,46 @@ export default function AdminDatDonTab() {
               />
             </div>
 
-            <button
-              type="submit"
-              disabled={savingSettings}
-              style={{
-                alignSelf: 'flex-start',
-                padding: '12px 28px',
-                borderRadius: '12px',
-                border: 'none',
-                background: 'linear-gradient(135deg, #f97316, #ea580c)',
-                color: '#fff',
-                fontSize: '13.5px',
-                fontWeight: '700',
-                cursor: 'pointer',
-                boxShadow: '0 4px 12px rgba(249, 115, 22, 0.25)'
-              }}
-            >
-              {savingSettings ? 'Đang lưu...' : 'Lưu Thay Đổi'}
-            </button>
+            <div style={{ display: 'flex', alignItems: 'center', gap: '10px', flexWrap: 'wrap' }}>
+              <button
+                type="button"
+                onClick={() => setPreviewRulesOpen(true)}
+                style={{
+                  padding: '12px 20px',
+                  borderRadius: '12px',
+                  border: '1px solid var(--border-color, #e2e8f0)',
+                  background: 'var(--bg-main, #f8fafc)',
+                  color: 'var(--text-main, #475469)',
+                  fontSize: '13.5px',
+                  fontWeight: '700',
+                  cursor: 'pointer',
+                  display: 'inline-flex',
+                  alignItems: 'center',
+                  gap: '7px'
+                }}
+              >
+                <i className="fa-regular fa-eye" style={{ color: 'var(--text-muted, #64748b)' }}></i>
+                <span>Xem Trước Popup Nội Quy</span>
+              </button>
+
+              <button
+                type="submit"
+                disabled={savingSettings}
+                style={{
+                  padding: '12px 28px',
+                  borderRadius: '12px',
+                  border: 'none',
+                  background: 'linear-gradient(135deg, #f97316, #ea580c)',
+                  color: '#fff',
+                  fontSize: '13.5px',
+                  fontWeight: '700',
+                  cursor: 'pointer',
+                  boxShadow: '0 4px 12px rgba(249, 115, 22, 0.25)'
+                }}
+              >
+                {savingSettings ? 'Đang lưu...' : 'Lưu Thay Đổi'}
+              </button>
+            </div>
           </form>
         )}
 
@@ -1276,6 +1536,17 @@ export default function AdminDatDonTab() {
           </div>
         </div>
       )}
+
+      {/* PREVIEW POPUP NỘI QUY */}
+      <DatDonRulesModal
+        isOpen={previewRulesOpen}
+        onClose={() => setPreviewRulesOpen(false)}
+        title={rulesTitle || 'Nội Quy Đặt Hàng'}
+        imageUrl={rulesImagePreview || rulesImageUrl}
+        content={rulesContent}
+        apiRoot={API_URL_ROOT}
+        isPreview={true}
+      />
 
     </div>
   );

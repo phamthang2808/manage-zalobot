@@ -2,6 +2,7 @@ import React, { useState, useEffect, useRef } from 'react';
 import { useApp } from '../../context/AppContext';
 import ThemeToggle from '../common/ThemeToggle';
 import RunningCatMascot from '../common/RunningCatMascot';
+import DatDonRulesModal from '../common/DatDonRulesModal';
 
 // Danh sách 34 Tỉnh / Thành Phố Việt Nam mới nhất sau đợt sáp nhập hành chính (Xếp thứ tự A - Z chuẩn Shopee)
 const PROVINCES_34_DATA = [
@@ -80,6 +81,8 @@ export default function DatDonView() {
   const [rulesError, setRulesError] = useState(false);
   const [showRulesModal, setShowRulesModal] = useState(false);
   const [rulesContent, setRulesContent] = useState('');
+  const [rulesTitle, setRulesTitle] = useState('Nội Quy Đặt Hàng');
+  const [rulesImageUrl, setRulesImageUrl] = useState('');
 
   // Submission & Tracking
   const [submitting, setSubmitting] = useState(false);
@@ -155,9 +158,13 @@ export default function DatDonView() {
       const res = await fetch(`${API_URL_ROOT}/api/dat-don/public/rules`);
       const data = await res.json();
       if (data && data.success && data.data) {
-        setRulesContent(data.data.content || data.rules || '');
-      } else if (data && data.rules) {
-        setRulesContent(data.rules);
+        setRulesContent(data.data.content ?? data.rules ?? '');
+        if (data.data.title || data.title) setRulesTitle(data.data.title || data.title);
+        setRulesImageUrl(data.data.imageUrl || data.imageUrl || '');
+      } else if (data) {
+        if (data.rules !== undefined) setRulesContent(data.rules);
+        if (data.title) setRulesTitle(data.title);
+        if (data.imageUrl) setRulesImageUrl(data.imageUrl);
       }
     } catch (err) {
       console.error(err);
@@ -1467,82 +1474,16 @@ export default function DatDonView() {
         </div>
       )}
 
-      {/* MODAL NỘI QUY */}
-      {showRulesModal && (
-        <div
-          onClick={(e) => {
-            if (e.target === e.currentTarget) handleCloseAndAgreeRules();
-          }}
-          style={{
-            position: 'fixed',
-            top: 0,
-            left: 0,
-            right: 0,
-            bottom: 0,
-            background: 'rgba(0,0,0,0.6)',
-            display: 'flex',
-            alignItems: 'center',
-            justifyContent: 'center',
-            zIndex: 10000,
-            padding: '16px'
-          }}
-        >
-          <div style={{
-            background: 'var(--bg-card)',
-            borderRadius: '16px',
-            maxWidth: '480px',
-            width: '100%',
-            padding: '18px',
-            maxHeight: '80vh',
-            display: 'flex',
-            flexDirection: 'column'
-          }}>
-            <div style={{ display: 'flex', alignItems: 'center', justifyContent: 'space-between', marginBottom: '10px' }}>
-              <h3 style={{ margin: 0, fontSize: '15px', fontWeight: '800', color: 'var(--text-bright)' }}>
-                Nội Quy Đặt Hàng
-              </h3>
-              <button
-                type="button"
-                onClick={handleCloseAndAgreeRules}
-                style={{ border: 'none', background: 'transparent', fontSize: '16px', color: 'var(--text-muted)', cursor: 'pointer' }}
-              >
-                ✕
-              </button>
-            </div>
-            <div style={{
-              flex: 1,
-              overflowY: 'auto',
-              fontSize: '13px',
-              lineHeight: '1.6',
-              color: 'var(--text-main)',
-              whiteSpace: 'pre-line',
-              marginBottom: '14px',
-              padding: '10px',
-              background: 'var(--bg-main)',
-              borderRadius: '10px'
-            }}>
-              {rulesContent || 'Đang tải nội quy...'}
-            </div>
-            <button
-              type="button"
-              onClick={handleCloseAndAgreeRules}
-              style={{
-                width: '100%',
-                height: '40px',
-                borderRadius: '10px',
-                border: 'none',
-                background: 'linear-gradient(135deg, #f97316 0%, #ea580c 100%)',
-                color: '#fff',
-                fontWeight: '700',
-                fontSize: '13.5px',
-                cursor: 'pointer'
-              }}
-            >
-              Tôi Đã Hiểu Và Đồng Ý
-            </button>
-          </div>
-        </div>
-      )}
+      {/* MODAL NỘI QUY (Hiển thị ảnh + nội dung markdown dễ đọc) */}
+      <DatDonRulesModal
+        isOpen={showRulesModal}
+        onClose={handleCloseAndAgreeRules}
+        title={rulesTitle}
+        imageUrl={rulesImageUrl}
+        content={rulesContent}
+        apiRoot={API_URL_ROOT}
+        confirmText="Tôi Đã Hiểu Và Đồng Ý"
+      />
 
       {/* MODAL TRA CỨU ĐƠN */}
       {showTrackModal && (

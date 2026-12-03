@@ -370,7 +370,11 @@ export default function AdminReelsConfigTab() {
                     {testResult.reelValid !== undefined && (
                       <div style={{ marginTop: '8px', paddingTop: '8px', borderTop: `1px solid ${isDark ? '#334155' : 'rgba(0,0,0,0.06)'}`, fontSize: '11px' }}>
                         {testResult.reelValid ? (
-                          <span>✅ Video Reels ID: <b>{testResult.reelId}</b> hợp lệ & truy cập thành công!</span>
+                          <span>
+                            {testResult.mode === "auto" || testResult.autoReelCount > 0
+                              ? `✅ ${testResult.reelDescription || `Tự động lấy được ${testResult.autoReelCount || 1} video Reels trên Fanpage!`}`
+                              : `✅ Video Reels ID: ${testResult.reelId} hợp lệ & truy cập thành công!`}
+                          </span>
                         ) : (
                           <span>⚠️ {testResult.reelError}</span>
                         )}
@@ -407,20 +411,22 @@ export default function AdminReelsConfigTab() {
               <div>
                 <h3 style={{ fontSize: '14px', fontWeight: '900', color: c.title, textTransform: 'uppercase', letterSpacing: '0.5px', display: 'flex', alignItems: 'center', gap: '8px' }}>
                   <i className="fa-solid fa-film" style={{ color: '#3b82f6' }}></i>
-                  <span>Danh Sách Video Reels Luân Chuyển (Round-Robin)</span>
+                  <span>Danh Sách Video Reels Luân Chuyển (Tùy Chọn)</span>
                 </h3>
-                <p style={{ fontSize: '12px', color: c.muted, fontWeight: '500', marginTop: '4px' }}>
-                  Nhập mỗi dòng 1 link Facebook Reel hoặc 1 mã Reel ID. Bot sẽ tự động xoay vòng lần lượt để tránh dồn cmt vào 1 video.
+                <p style={{ fontSize: '12px', color: c.muted, fontWeight: '500', marginTop: '4px', lineHeight: '1.5' }}>
+                  Có 2 chế độ: <b>(1) ĐỂ TRỐNG</b> để bot tự lấy video Reels mới nhất trên Fanpage xoay vòng; hoặc <b>(2) ĐIỀN</b> link/mã Reel (mỗi dòng 1 video) để bot <b>chỉ</b> bình luận đúng ở các video đã điền.
                 </p>
               </div>
 
               <span style={{
                 fontSize: '12px', fontWeight: '900', padding: '4px 12px',
-                background: c.tipAmberBg, color: c.tipAmberText, border: `1px solid ${c.tipAmberBorder}`,
+                background: validVideoCount > 0 ? c.tipAmberBg : c.tipBlueBg,
+                color: validVideoCount > 0 ? c.tipAmberText : c.tipBlueText,
+                border: `1px solid ${validVideoCount > 0 ? c.tipAmberBorder : c.tipBlueBorder}`,
                 borderRadius: '999px', display: 'inline-flex', alignItems: 'center', gap: '6px'
               }}>
-                <i className="fa-solid fa-list-ol"></i>
-                <span>Đang có: {validVideoCount} video</span>
+                <i className={`fa-solid ${validVideoCount > 0 ? "fa-list-ol" : "fa-wand-magic-sparkles"}`}></i>
+                <span>{validVideoCount > 0 ? `Chỉ định: ${validVideoCount} video` : "Tự động lấy từ Fanpage"}</span>
               </span>
             </div>
 
@@ -428,7 +434,7 @@ export default function AdminReelsConfigTab() {
               rows={5}
               value={videoIds}
               onChange={(e) => setVideoIds(e.target.value)}
-              placeholder={`Ví dụ:\n1509788077681223\nhttps://www.facebook.com/reel/9876543210123456/\nhttps://www.facebook.com/reel/1122334455667788/`}
+              placeholder={`Để trống để bot tự lấy video Reels mới nhất từ Fanpage.\nHoặc nhập mỗi dòng 1 link / mã Reel ID để bot CHỈ bình luận vào các video này, ví dụ:\n1509788077681223\nhttps://www.facebook.com/reel/9876543210123456/`}
               className="reels-config-input"
               style={{
                 width: '100%', background: c.inputBg, border: `1px solid ${c.inputBorder}`,
@@ -439,11 +445,11 @@ export default function AdminReelsConfigTab() {
             />
 
             <div style={{
-              background: c.tipAmberBg, border: `1px solid ${c.tipAmberBorder}`,
-              borderRadius: '16px', padding: '12px 16px', fontSize: '11px', color: c.tipAmberText, lineHeight: '1.5'
+              background: c.tipBlueBg, border: `1px solid ${c.tipBlueBorder}`,
+              borderRadius: '16px', padding: '12px 16px', fontSize: '11px', color: c.tipBlueText, lineHeight: '1.6'
             }}>
-              <i className="fa-solid fa-lightbulb mr-2"></i>
-              <b>Mẹo tránh bị Facebook chặn Spam:</b> Nên nhập từ <b>3 đến 5 video Reels khác nhau</b>. Hệ thống sẽ tự động gắn lần lượt video 1, video 2, video 3... cho mỗi khách hàng khác nhau. Bạn có thể thêm/bớt video bất cứ lúc nào!
+              <div>• <b>Không điền gì (để trống):</b> Hệ thống tự quét tối đa 50 Reels mới nhất trên Fanpage của Token để xoay vòng ngẫu nhiên, không cần copy tay.</div>
+              <div>• <b>Có điền mã / link Reel:</b> Bot sẽ <b>chỉ</b> xoay vòng bình luận đúng trong danh sách video bạn đã nhập (không comment sang video khác).</div>
             </div>
           </div>
 
